@@ -1,0 +1,24 @@
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #fff;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-footer-text {
+  font-size: 11px;
+  color: #444444;
+  padding-bottom: 4px;
+}
+
+.app-footer-link {
+  color: #3a5199;
+  font-weight: 700;
+  text-decoration: none;
+}

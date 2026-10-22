@@ -1,42 +1,33 @@
-# sangamcrm
+# Sangam CRM — Vue Frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 port of the React redesign in `../SangamCRMRedesign`. Frontend-only: every list and record is generated
+from seeded mock data, so the UI is identical across reloads. No backend, no database.
 
-## Recommended IDE Setup
+## Stack
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Vue 3 (`<script setup>`, plain JS in components) + Vite 8
+- `vue-router` for routing, one list route and one `/:recordId` detail route per sidebar module
+- `ag-grid-community` / `ag-grid-vue3` for list-view grids
+- Plain CSS carried over unchanged from the React version, linked per component via `<style src>`
+- FontAwesome + Google Material Symbols (loaded in `index.html`)
 
-## Recommended Browser Setup
+## Layout
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- `src/App.vue` — header, dashboard subheader, sidebar, footer, `<RouterView>`
+- `src/router/index.ts` — routes generated from `src/data/sidebarModules.js`
+- `src/components/` — Dashboard, ModuleListPage (+ `cells/` ag-Grid renderers), DetailPage (+ `Dp*` parts),
+  AdminPanel, ScorecardConfig, DashboardSettings, skeletons
+- `src/data/` — mock data and per-module configs (unchanged from the React project)
 
-## Type Support for `.vue` Imports in TS
+## Scripts
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
 npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build to dist/
+npm run preview
 ```
 
-### Compile and Hot-Reload for Development
+## Deploying
 
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+`netlify.toml` sets `npm run build` / `dist` and the SPA fallback redirect needed for client-side routes.

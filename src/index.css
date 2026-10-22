@@ -1,0 +1,26 @@
+:root {
+  --bg: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+html {
+  background: transparent;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}

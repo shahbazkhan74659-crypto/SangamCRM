@@ -1,0 +1,110 @@
+/* Loading placeholder for the Scorecard page, shaped like its crumb bar,
+   controls row and table. */
+
+.scp-skel {
+  position: fixed;
+  top: 46px;
+  left: 55px;
+  right: 0;
+  bottom: 31px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.scp-skel-bar {
+  position: relative;
+  overflow: hidden;
+  background: #e9ecf1;
+  flex-shrink: 0;
+  height: 14px;
+  border-radius: 6px;
+}
+
+.scp-skel-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-100%);
+  animation: scp-shimmer 1.4s infinite;
+}
+
+@keyframes scp-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.scp-skel-shell {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.scp-skel-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.scp-skel-crumbbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e3e6f0;
+}
+
+.scp-skel-bar--crumb {
+  width: 220px;
+}
+
+.scp-skel-bar--btn {
+  width: 70px;
+  height: 26px;
+}
+
+.scp-skel-controls {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px 8px;
+}
+
+.scp-skel-bar--select {
+  width: 150px;
+  height: 26px;
+}
+
+.scp-skel-bar--search {
+  width: 200px;
+  height: 26px;
+}
+
+.scp-skel-table {
+  margin: 0 14px;
+  border: 1px solid #e3e6f0;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scp-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  padding: 14px 12px;
+  border-top: 1px solid #e3e6f0;
+}
+
+.scp-skel-row--head {
+  border-top: 0;
+  border-bottom: 2px solid #e3e6f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scp-skel-bar::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,270 @@
+.header-toolbar {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+.toolbar-item {
+  display: flex;
+  align-items: center;
+  margin: 0 12px;
+}
+
+.toolbar-item--relative {
+  position: relative;
+}
+
+.toolbar-item--wide {
+  margin: 0 16px;
+}
+
+.toolbar-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.08s ease, color 0.15s ease;
+}
+
+.toolbar-link:hover {
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.toolbar-icon {
+  font-size: 14px;
+}
+
+.icon-call-campaign-circle {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.icon-call-campaign-svg {
+  color: #22c058;
+}
+
+.icon-calendar {
+  font-size: 14px;
+}
+
+.icon-sampark-svg {
+  color: inherit;
+}
+
+.icon-live-dashboard {
+  font-size: 14px;
+}
+
+.icon-live-call-phone {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-size: 8px;
+  color: #fff;
+}
+
+.icon-live-call-dot {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 4px;
+  color: #fff;
+}
+
+.icon-call-script {
+  font-size: 14px;
+}
+
+.icon-duplicate-file {
+  font-size: 14px;
+}
+
+.icon-duplicate-search {
+  position: relative;
+  top: 5px;
+  left: -6px;
+  font-size: 12px;
+}
+
+.icon-clock-in {
+  font-size: 14px;
+}
+
+.badge-new {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #00b894;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 13px;
+  padding: 0 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+  animation: badge-new-pulse 1.4s ease-in-out infinite;
+}
+
+/* The live CRM's NEW pill breathes: a translucent teal ring grows and shrinks. */
+@keyframes badge-new-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(0, 184, 148, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-new {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.45);
+  }
+}
+
+.badge-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #dc3545;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 2px 5px;
+  min-width: 16px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 8px;
+  border-right: 1px solid #fff;
+  list-style: none;
+}
+
+.header-profile {
+  position: relative;
+  margin: 0 0 0 4px;
+}
+
+.profile-caret {
+  cursor: pointer;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  width: 174px;
+  background: #fff;
+  border: 1px solid #e3e6f0;
+  border-radius: 6px;
+  box-shadow: rgba(58, 59, 69, 0.2) 0px 2px 4px 0px;
+  padding: 8px 0 0;
+  z-index: 1040;
+}
+
+.profile-dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 4px 24px;
+  border: none;
+  background: transparent;
+  color: rgb(58, 59, 69);
+  font-size: 13.6px;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.profile-dropdown-item:hover {
+  background-color: #f8f9fc;
+  color: rgb(46, 47, 55);
+}
+
+.profile-dropdown-item i {
+  flex-shrink: 0;
+  width: 15px;
+  margin-right: 8px;
+  font-size: 12px;
+  color: #6e707e;
+  text-align: center;
+}
+
+.profile-dropdown-divider {
+  height: 1px;
+  margin: 8px 0;
+  background-color: #eaecf4;
+}
+
+.profile-dropdown-version {
+  padding: 5px 0 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b7b9cc;
+}
+
+.profile-link {
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.profile-link:hover {
+  transform: none;
+}
+
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #2d2d9f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile-caret {
+  display: inline-block;
+  color: #fff;
+  font-size: 14px;
+  margin-left: 4px;
+  transition: transform 0.08s ease, color 0.15s ease;
+}
+
+.profile-link:hover .profile-caret {
+  transform: translateY(-2px);
+  color: #fff;
+}
