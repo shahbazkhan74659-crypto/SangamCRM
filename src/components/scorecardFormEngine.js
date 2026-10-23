@@ -1,4 +1,4 @@
-import { DATA, MOD, PAL, PALMAP, colorFor, FALLBACK, fieldMeta, curLabel, mkRec, store } from './scorecardStore'
+import { DATA, MOD, PAL, PALMAP, colorFor, makePicker, FALLBACK, fieldMeta, curLabel, mkRec, store } from './scorecardStore'
 
 // Imperative controller for the Scorecard Create/Edit page: binds to the markup rendered by
 // ScorecardForm.vue under `root`. `nav.done()` returns to the list, `nav.cancel()` leaves without saving.
@@ -118,9 +118,10 @@ export function initScorecardForm(root, { mode, id, nav }) {
     const vals = D.fn ? (known || saved) : [];
     D.values = D.fn ? ["", ...vals] : [];   // "" = the empty option, listed first as on the live page
     if (mode==="create") D.colors = {};   // a new field starts from fresh defaults, not the previous field's colours
+    const pick = makePicker();
     D.values.forEach(v => {
       if (D.colors[v]) return;   // keep saved colours; only fill the gaps
-      D.colors[v] = colorFor(v);   // by meaning: negative red, danger orange, positive green, else blue
+      D.colors[v] = colorFor(v, pick);   // by meaning: negative red, danger orange, positive green, else random
     });
     D.initial = { ...D.colors };   // what "Reset colours" restores
     closePop();
