@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
               </div>
               <h3>Choose a module and a field to continue</h3>
-              <p>Select a module and field above to load its picklist options. You will then be able to manually assign custom colors and badge styles for each individual dropdown value.</p>
+              <p>Select a module and field above to load its picklist options. You will then be able to manually assign custom colors for each individual dropdown value.</p>
             </div>
         <div id="colorsBox" hidden>
           <div id="valList" class="vlist" role="group" aria-label="Field value colours"></div>
