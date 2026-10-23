@@ -3,6 +3,7 @@ import type { RouteRecordRaw } from 'vue-router'
 import Dashboard from '../components/Dashboard.vue'
 import AdminPanel from '../components/AdminPanel.vue'
 import ScorecardConfig from '../components/ScorecardConfig.vue'
+import ScorecardForm from '../components/ScorecardForm.vue'
 import DashboardSettings from '../components/DashboardSettings.vue'
 import ModuleListPage from '../components/ModuleListPage.vue'
 import DetailPage from '../components/DetailPage.vue'
@@ -13,6 +14,8 @@ const routes: RouteRecordRaw[] = [
   { path: '/', component: Dashboard },
   { path: '/admin/panel', component: AdminPanel },
   { path: '/admin/scorecard', component: ScorecardConfig },
+  { path: '/admin/scorecard/create', component: ScorecardForm },
+  { path: '/admin/scorecard/:id/edit', component: ScorecardForm },
   { path: '/dashboard/settings', component: DashboardSettings },
 ]
 
