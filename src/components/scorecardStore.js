@@ -6,10 +6,25 @@ import DATA from '../data/scorecardData.json'
    value lists, currency fields, the 27-colour palette, and the saved colours of the 20 existing scorecards. */
 export { DATA }
 export const MOD = Object.fromEntries(DATA.mods.map(m => [m.v, m]));
-export const PAL = DATA.pal.map(([name, bg, ink]) => ({ name, bg, ink }));
+/* Four-colour palette (red / blue / green / orange). Other captured colours are not offered. */
+const KEEP = ["red", "lightblue", "green", "amber"];
+export const PAL = DATA.pal.filter(([name]) => KEEP.includes(name)).map(([name, bg, ink]) => ({ name, bg, ink }));
 export const PALMAP = Object.fromEntries(PAL.map(p => [p.name, p]));
-export const RANDOM_POOL = PAL.map(p => p.name).filter(n => n !== "black" && n !== "white");   // same 25 colours the live page picks defaults from
-export const FALLBACK = "indigogrey";   // the live page's own fallback for a value with no saved colour
+export const FALLBACK = "lightblue";   // neutral values, and anything with no saved colour
+
+/* Default colour by meaning: negative -> red, danger/warning -> orange, positive/safe -> green, else blue.
+   Negatives are tested first so "Inactive", "Unpaid" and "Not met" don't match their positive stems. */
+const NEGATIVE = /\b(no|not|lost|close[d]? lost|rejected?|declined?|cancel(?:l?ed)?|failed?|failure|inactive|expired|terminated|blocked|suspended|dead|junk|spam|disqualified|unqualified|unpaid|incomplete|not (?:met|approved|interested|started|qualified)|negative|bad|denied|refused|dropped|defaulted?|breach(?:ed)?|abandoned|disconnected)\b/i;
+const DANGER = /\b(overdue|critical|urgent|escalated?|high|risk|at risk|warning|delayed?|pending|on hold|hold|waiting|expiring|partial(?:ly)?|blocked|stuck|dispute[d]?|unassigned|follow ?up)\b/i;
+const POSITIVE = /\b(yes|won|close[d]? won|active|completed?|done|success(?:ful)?|approved|accepted|paid|resolved|delivered|verified|qualified|converted|confirmed|met|closed|signed|live|available|ok)\b/i;
+export const colorFor = v => {
+  const t = String(v || "").replace(/[_-]+/g, " ").trim();
+  if (!t) return FALLBACK;
+  if (NEGATIVE.test(t)) return "red";
+  if (DANGER.test(t)) return "amber";
+  if (POSITIVE.test(t)) return "green";
+  return FALLBACK;
+};
 
 /* list-page labels (Account→Company, Lead→Enquiry, Note→Attachment confirmed on the live page; the rest humanised) */
 const LABELS = { Account:"Company", Lead:"Enquiry", Note:"Attachment", InwardOutward:"Inward / Outward", PaymentDetail:"Payment Detail", ProductMaster:"Product Master" };
@@ -42,7 +57,7 @@ const fieldLabel = (rm, fn, fb) => fieldMeta(rm, fn)?.[0] || fb || fn;
 export const curLabel = (rm, ck, fb) => ck ? ((MOD[rm]?.c || []).find(c => c[0] === ck)?.[1] || fb || ck) : "";
 const savedColors = (rm, fn) => {
   const arr = DATA.saved[rm + "|" + fn]; if (!arr) return {};
-  return Object.fromEntries(arr.map(e => [e.field_name || "", PALMAP[e.color_value] ? e.color_value : FALLBACK]));
+  return Object.fromEntries(arr.map(e => [e.field_name || "", colorFor(e.field_name)]));   // re-derived: the captured colours are outside the four-colour palette
 };
 let nextId = 1;
 export const mkRec = (rm, fn, ck, def, ffb, afb, colors) => ({
