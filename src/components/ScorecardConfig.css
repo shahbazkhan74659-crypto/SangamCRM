@@ -60,31 +60,31 @@
   .controls input[type=search]:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,.2); background: #fff; }
 
   .tablewrap { overflow: auto; flex: 1; min-height: 0; }
-  table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 12px; }
-  thead th { position: sticky; top: 0; background: #f8fafc; z-index: 1; text-align: left; font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .05em; padding: 12px 24px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; user-select: none; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14px; }
+  thead th { position: sticky; top: 0; background: #f8fafc; z-index: 1; text-align: left; font-size: 13px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .05em; padding: 12px 24px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; user-select: none; }
   thead th.sortable { cursor: pointer; }
   thead th.sortable:hover { color: #0f172a; }
-  thead th .arr { margin-left: 6px; color: #94a3b8; font-size: 12px; }
+  thead th .arr { margin-left: 6px; color: #94a3b8; font-size: 15px; }
   thead th.on .arr { color: #2563eb; }
   thead th.act-h { text-align: center; }
   tbody td { padding: 12px 24px; border-top: 1px solid #f1f5f9; vertical-align: middle; color: #334155; }
   tbody tr:first-child td { border-top: 0; }
   tbody tr:hover td { background: rgba(248,250,252,.8); }
-  td.mod { font-weight: 500; color: #0f172a; width: 20%; }
+  td.mod { font-weight: 800; color: #0f172a; width: 20%; }
   td.mod.rep { color: transparent; user-select: none; }
-  td.field a { color: #475569; text-decoration: none; }
+  td.field a { font-weight: 500; color: #475569; text-decoration: none; }
   td.field a:hover { color: #2563eb; text-decoration: underline; }
   td.amt { font-weight: 500; }
   td.amt.none { color: #94a3b8; font-weight: 400; }
-  td.def { width: 150px; }
+  td.def { width: 190px; white-space: nowrap; }
   td.act { width: 180px; text-align: center; }
 
-  .badge-default { display: inline-flex; align-items: center; background: #ecfdf5; color: #047857; font-weight: 500; border: 1px solid rgba(167,243,208,.7); border-radius: 999px; padding: 2px 10px; font-size: 11px; }
+  .badge-default { display: inline-flex; align-items: center; background: #ecfdf5; color: #047857; font-weight: 500; border: 1px solid rgba(167,243,208,.7); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
   .def-radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-  .set-default-text { font-size: 12px; font-weight: 500; color: #475569; transition: color .15s; }
+  .set-default-text { font-size: 14px; font-weight: 500; color: #475569; transition: color .15s; }
   .def-radio:hover .set-default-text { color: #2563eb; }
-  .def-radio input { width: 14px; height: 14px; margin: 0; accent-color: #2563eb; cursor: pointer; }
-  .btn-del { width: 28px; height: 28px; background: none; border: 0; padding: 0; border-radius: 6px; color: #e11d48; cursor: pointer; display: inline-grid; place-items: center; transition: color .15s, background .15s; }
+  .def-radio input { width: 18px; height: 18px; margin: 0; accent-color: #2563eb; cursor: pointer; }
+  .btn-del { width: 36px; height: 36px; background: none; border: 0; padding: 0; border-radius: 6px; color: #e11d48; cursor: pointer; display: inline-grid; place-items: center; transition: color .15s, background .15s; }
   .btn-del:hover { color: #be123c; background: #fff1f2; }
   button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   tr.empty td { text-align: center; color: #94a3b8; padding: 28px; }
