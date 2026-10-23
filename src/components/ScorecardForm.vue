@@ -1,37 +1,46 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import ScorecardFormSkeleton from './ScorecardFormSkeleton.vue'
 import { initScorecardForm } from './scorecardFormEngine'
 
 const route = useRoute()
 const router = useRouter()
 const mode = route.params.id ? 'edit' : 'create'
+const loading = ref(true)
 const rootRef = ref(null)
+let timer = null
 let cleanup = null
 
 const toList = () => router.push('/admin/scorecard')
 
-onMounted(async () => {
-  await nextTick()
-  // The engine owns the form DOM (marked v-pre below), so bind it once per mounted element.
-  const root = rootRef.value
-  if (root && !root.dataset.scInit) {
-    root.dataset.scInit = '1'
-    cleanup = initScorecardForm(root, {
-      mode,
-      id: Number(route.params.id),
-      nav: { done: toList, cancel: toList },
-    })
-  }
+onMounted(() => {
+  timer = setTimeout(async () => {
+    loading.value = false
+    await nextTick()
+    // The engine owns the form DOM (marked v-pre below), so bind it once per mounted element.
+    const root = rootRef.value
+    if (root && !root.dataset.scInit) {
+      root.dataset.scInit = '1'
+      cleanup = initScorecardForm(root, {
+        mode,
+        id: Number(route.params.id),
+        nav: { done: toList, cancel: toList },
+      })
+    }
+  }, 1000)
 })
 
 onBeforeUnmount(() => {
+  clearTimeout(timer)
   if (typeof cleanup === 'function') cleanup()
 })
 </script>
 
 <template>
-  <div ref="rootRef" class="scorecard-page">
+  <ScorecardFormSkeleton v-if="loading" />
+
+  <div v-else ref="rootRef" class="scorecard-page">
     <div class="crumbbar">
       <nav class="crumbs" aria-label="Breadcrumb">
         <RouterLink to="/admin/panel">Admin</RouterLink>
