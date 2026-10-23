@@ -27,11 +27,11 @@ export const makePicker = () => {
 };
 export const colorFor = (v, pick) => {
   const t = String(v || "").replace(/[_-]+/g, " ").trim();
-  if (!t) return FALLBACK;
+  if (!t) return pick ? pick() : FALLBACK;
   if (NEGATIVE.test(t)) return "red";
   if (DANGER.test(t)) return "amber";
   if (POSITIVE.test(t)) return "green";
-  return FALLBACK;
+  return pick ? pick() : FALLBACK;   // neutral values get a random palette colour
 };
 
 /* list-page labels (Account→Company, Lead→Enquiry, Note→Attachment confirmed on the live page; the rest humanised) */
