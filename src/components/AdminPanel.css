@@ -3,7 +3,7 @@
 
 .admin-panel-page {
   position: fixed;
-  top: 46px;
+  top: 50px;
   left: 55px;
   right: 0;
   bottom: 31px;
@@ -293,7 +293,7 @@
 
 .ap-nav-panel {
   position: fixed;
-  top: 46px;
+  top: 50px;
   right: 0;
   bottom: 31px;
   width: 235px;

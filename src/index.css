@@ -24,3 +24,28 @@ body {
   font-size: 14px;
   font-weight: 400;
 }
+
+/* Scrollbars copied from the real CRM (app.css global ::-webkit-scrollbar rules) */
+::-webkit-scrollbar {
+  background-color: #fff;
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background-color: #fff;
+}
+::-webkit-scrollbar-track:hover {
+  background-color: #f4f4f4;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #babac0;
+  border-radius: 16px;
+  border: 3px solid #fff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a0a0a5;
+  border: 2px solid #f4f4f4;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}

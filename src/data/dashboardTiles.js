@@ -1,126 +1,106 @@
-export const ACCENTS = {
-  overdues: '#E74A3B',
-  projects: '#AAB7B8',
-  opportunities: '#319936',
-  tickets: '#CA158A',
-  bugs: '#EC7063',
-  activities: '#4A90E2',
-  attendances: '#4A90E2',
-  messages: '#EB984E',
-  contacts: '#AF7AC5',
-  enquiries: '#71C3C3',
-  companies: '#AF7AC5',
-}
+// Mock dashboard data, mirroring the shape of the real CRM's `GET /dashboard-data` response
+// (data.open / data.periodic / data.result) captured from the live dashboard.
 
-// Tile shape: { key, title, count, accent, badge: string|null, fullWidth?, tint? }
-
-// ---- My Dashboard (single user) ----
-const myOpenTiles = [
-  { key: 'overdues', title: 'Overdues', count: 2, accent: ACCENTS.overdues, badge: '$ 27K', fullWidth: true, tint: true },
-  { key: 'projects', title: 'Projects', count: 3, accent: ACCENTS.projects, badge: null },
-  { key: 'opportunities', title: 'Opportunities', count: 5, accent: ACCENTS.opportunities, badge: '$ 42K' },
-  { key: 'tickets', title: 'Tickets', count: 4, accent: ACCENTS.tickets, badge: null },
-  { key: 'bugs', title: 'Bugs', count: 2, accent: ACCENTS.bugs, badge: null },
-  { key: 'activities', title: 'Activities', count: 7, accent: ACCENTS.activities, badge: '$ 1.2K' },
-  { key: 'attendances', title: 'Attendances', count: 1, accent: ACCENTS.attendances, badge: null },
-  { key: 'messages', title: 'Messages', count: 6, accent: ACCENTS.messages, badge: null },
-  { key: 'contacts', title: 'Contacts', count: 12, accent: ACCENTS.contacts, badge: null },
-  { key: 'enquiries', title: 'Enquiries', count: 3, accent: ACCENTS.enquiries, badge: null },
-  { key: 'companies', title: 'Companies', count: 8, accent: ACCENTS.companies, badge: null },
+// Open / Periodic tile order and colours exactly as rendered by the real dashboard.
+// `module` is the CRM module key used in the dashlet ids (`color-dashlet-o-<module>`).
+export const DASHLETS = [
+  { module: 'Project', label: 'Projects', color: 'aab7b8' },
+  { module: 'Opportunity', label: 'Opportunities', color: '319936' },
+  { module: 'Ticket', label: 'Tickets', color: 'ca158a' },
+  { module: 'Bug', label: 'Bugs', color: 'ec7063' },
+  { module: 'Activity', label: 'Activities', color: '4a90e2' },
+  { module: 'Message', label: 'Messages', color: 'eb984e' },
+  { module: 'Company', label: 'Companies', color: 'af7ac5' },
+  { module: 'Attendance', label: 'Attendances', color: '4a90e2' },
+  { module: 'Quotation', label: 'Quotations', color: '99a3a4' },
+  { module: 'Enquiry', label: 'Enquiries', color: '71c3c3' },
+  { module: 'Call', label: 'Calls', color: 'af7ac5' },
+  { module: 'Contact', label: 'Contacts', color: 'af7ac5' },
 ]
 
-const myPeriodicTiles = [
-  { key: 'projects', title: 'Projects', count: 1, accent: ACCENTS.projects, badge: null },
-  { key: 'opportunities', title: 'Opportunities', count: 2, accent: ACCENTS.opportunities, badge: '$ 8K' },
-  { key: 'tickets', title: 'Tickets', count: 3, accent: ACCENTS.tickets, badge: null },
-  { key: 'bugs', title: 'Bugs', count: 1, accent: ACCENTS.bugs, badge: '$ 0' },
-  { key: 'activities', title: 'Activities', count: 4, accent: ACCENTS.activities, badge: '$ 0' },
-  { key: 'attendances', title: 'Attendances', count: 1, accent: ACCENTS.attendances, badge: null },
-  { key: 'messages', title: 'Messages', count: 2, accent: ACCENTS.messages, badge: null },
-  { key: 'contacts', title: 'Contacts', count: 3, accent: ACCENTS.contacts, badge: null },
-  { key: 'enquiries', title: 'Enquiries', count: 1, accent: ACCENTS.enquiries, badge: null },
-  { key: 'companies', title: 'Companies', count: 2, accent: ACCENTS.companies, badge: null },
-]
+// Each entry: [count, amount badge or null]
+const entry = (count, amount = null) => ({ count, amount })
 
-const myResult = {
-  tickets: {
-    count: 4,
-    items: [
-      { label: 'High', value: 1, dot: '#f43f5e' },
-      { label: 'Medium', value: 2, dot: '#f59e0b' },
-      { label: 'Low', value: 1, dot: '#94a3b8' },
-    ],
+// ---- My Dashboard (values taken from the live CRM capture) ----
+const myData = {
+  open: {
+    overdue: { count: 8, amount: '227K', title: 'Amount: $ 227,000.00' },
+    today: { count: 3, amount: null, title: '' },
+    Project: entry(0),
+    Opportunity: { count: 2, amount: '227K', title: 'Expected Amount: $ 227,000.00' },
+    Ticket: entry(0),
+    Bug: entry(0),
+    Activity: entry(8, '0'),
+    Message: entry(0),
+    Company: entry(1),
+    Attendance: entry(3),
+    Quotation: entry(0),
+    Enquiry: entry(0),
+    Call: entry(4),
+    Contact: entry(1),
   },
-  completedActivities: 9,
-  opportunities: {
-    count: 5,
-    items: [
-      { label: 'Negotiation/Review', value: '$12K', pill: true, pillColor: '#10b981' },
-      { label: 'On Hold', value: '$3K', pill: true, pillColor: '#f43f5e' },
-      { label: 'Closed Won', value: '$27K', pill: true, pillColor: '#10b981' },
-      { label: 'Closed Lost', value: '$4K', pill: true, pillColor: '#f43f5e' },
-    ],
+  periodic: {
+    Project: entry(0),
+    Opportunity: { count: 0, amount: '0', title: 'Expected Amount: $ 0' },
+    Ticket: entry(0),
+    Bug: entry(0),
+    Activity: entry(2, '0'),
+    Message: entry(0),
+    Company: entry(0),
+    Attendance: entry(1),
+    Quotation: entry(0),
+    Enquiry: entry(0),
+    Call: entry(4),
+    Contact: entry(0),
   },
-}
-
-// ---- My Team Dashboard (aggregated across the team) ----
-const teamOpenTiles = [
-  { key: 'overdues', title: 'Overdues', count: 14, accent: ACCENTS.overdues, badge: '$ 186K', fullWidth: true, tint: true },
-  { key: 'projects', title: 'Projects', count: 21, accent: ACCENTS.projects, badge: null },
-  { key: 'opportunities', title: 'Opportunities', count: 32, accent: ACCENTS.opportunities, badge: '$ 418K' },
-  { key: 'tickets', title: 'Tickets', count: 27, accent: ACCENTS.tickets, badge: null },
-  { key: 'bugs', title: 'Bugs', count: 15, accent: ACCENTS.bugs, badge: null },
-  { key: 'activities', title: 'Activities', count: 42, accent: ACCENTS.activities, badge: '$ 12K' },
-  { key: 'attendances', title: 'Attendances', count: 18, accent: ACCENTS.attendances, badge: null },
-  { key: 'messages', title: 'Messages', count: 36, accent: ACCENTS.messages, badge: null },
-  { key: 'contacts', title: 'Contacts', count: 84, accent: ACCENTS.contacts, badge: null },
-  { key: 'enquiries', title: 'Enquiries', count: 19, accent: ACCENTS.enquiries, badge: null },
-  { key: 'companies', title: 'Companies', count: 47, accent: ACCENTS.companies, badge: null },
-]
-
-const teamPeriodicTiles = [
-  { key: 'projects', title: 'Projects', count: 6, accent: ACCENTS.projects, badge: null },
-  { key: 'opportunities', title: 'Opportunities', count: 11, accent: ACCENTS.opportunities, badge: '$ 54K' },
-  { key: 'tickets', title: 'Tickets', count: 17, accent: ACCENTS.tickets, badge: null },
-  { key: 'bugs', title: 'Bugs', count: 8, accent: ACCENTS.bugs, badge: '$ 3K' },
-  { key: 'activities', title: 'Activities', count: 23, accent: ACCENTS.activities, badge: '$ 5K' },
-  { key: 'attendances', title: 'Attendances', count: 9, accent: ACCENTS.attendances, badge: null },
-  { key: 'messages', title: 'Messages', count: 14, accent: ACCENTS.messages, badge: null },
-  { key: 'contacts', title: 'Contacts', count: 22, accent: ACCENTS.contacts, badge: null },
-  { key: 'enquiries', title: 'Enquiries', count: 7, accent: ACCENTS.enquiries, badge: null },
-  { key: 'companies', title: 'Companies', count: 13, accent: ACCENTS.companies, badge: null },
-]
-
-const teamResult = {
-  tickets: {
-    count: 27,
-    items: [
-      { label: 'High', value: 6, dot: '#f43f5e' },
-      { label: 'Medium', value: 11, dot: '#f59e0b' },
-      { label: 'Low', value: 10, dot: '#94a3b8' },
-    ],
-  },
-  completedActivities: 58,
-  opportunities: {
-    count: 32,
-    items: [
-      { label: 'Negotiation/Review', value: '$62K', pill: true, pillColor: '#10b981' },
-      { label: 'On Hold', value: '$18K', pill: true, pillColor: '#f43f5e' },
-      { label: 'Closed Won', value: '$186K', pill: true, pillColor: '#10b981' },
-      { label: 'Closed Lost', value: '$24K', pill: true, pillColor: '#f43f5e' },
-    ],
+  result: {
+    quotation: { count: 0, lost: 0, cancelled: 0 },
+    ticket: { count: 0, high: 0, medium: 0, low: 0 },
+    activity: { completed: 0, amount: '0' },
+    bug: { new: 0 },
+    opportunity: { count: 0, negotiation: 0, won: 0, onHold: 0, lost: 0 },
   },
 }
 
-export const DASHBOARD_DATASETS = {
-  mine: {
-    openTiles: myOpenTiles,
-    periodicTiles: myPeriodicTiles,
-    result: myResult,
+// ---- My Team Dashboard (aggregated across the team; invented mock numbers) ----
+const teamData = {
+  open: {
+    overdue: { count: 41, amount: '1.4M', title: 'Amount: $ 1,402,000.00' },
+    today: { count: 17, amount: null, title: '' },
+    Project: entry(6),
+    Opportunity: { count: 19, amount: '1.4M', title: 'Expected Amount: $ 1,402,000.00' },
+    Ticket: entry(12),
+    Bug: entry(5),
+    Activity: entry(64, '38K'),
+    Message: entry(9),
+    Company: entry(22),
+    Attendance: entry(14),
+    Quotation: entry(7),
+    Enquiry: entry(31),
+    Call: entry(26),
+    Contact: entry(18),
   },
-  team: {
-    openTiles: teamOpenTiles,
-    periodicTiles: teamPeriodicTiles,
-    result: teamResult,
+  periodic: {
+    Project: entry(2),
+    Opportunity: { count: 5, amount: '212K', title: 'Expected Amount: $ 212,000.00' },
+    Ticket: entry(4),
+    Bug: entry(1),
+    Activity: entry(23, '9K'),
+    Message: entry(3),
+    Company: entry(6),
+    Attendance: entry(11),
+    Quotation: entry(2),
+    Enquiry: entry(8),
+    Call: entry(21),
+    Contact: entry(5),
+  },
+  result: {
+    quotation: { count: 4, lost: 1, cancelled: 3 },
+    ticket: { count: 9, high: 2, medium: 4, low: 3 },
+    activity: { completed: 37, amount: '12K' },
+    bug: { new: 3 },
+    opportunity: { count: 6, negotiation: 2, won: 1, onHold: 2, lost: 1 },
   },
 }
+
+export const DASHBOARD_DATASETS = { mine: myData, team: teamData }

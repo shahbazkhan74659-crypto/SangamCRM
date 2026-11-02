@@ -1,6 +1,6 @@
 .dp-page {
   position: fixed;
-  top: 46px;
+  top: 50px;
   left: 55px;
   right: 0;
   bottom: 31px;
@@ -438,7 +438,7 @@
 
 .dp-ribbon-panel {
   position: fixed;
-  top: 46px;
+  top: 50px;
   bottom: 31px;
   right: -217px;
   width: 217px;

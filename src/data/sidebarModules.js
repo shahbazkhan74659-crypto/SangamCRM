@@ -95,4 +95,21 @@ export const SIDEBAR_MODULES = [
       child('Price Books', C),
     ],
   },
+  {
+    label: 'More',
+    initials: 'Mo',
+    color: '#858796',
+    children: [
+      child('Calls', C),
+      child('Tags', C),
+      child('Rule Engines', CI),
+      child('Feature Statistics'),
+      child('My Firms / Branches'),
+      child('Tally Ledgers'),
+      child('Tally Item Masters'),
+      child('Feature Lists', CI),
+      child('CRM Users'),
+      child('Saaransh Configuration'),
+    ],
+  },
 ]
