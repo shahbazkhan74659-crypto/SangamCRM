@@ -7,6 +7,7 @@ import ScorecardForm from '../components/ScorecardForm.vue'
 import DashboardSettings from '../components/DashboardSettings.vue'
 import ModuleListPage from '../components/ModuleListPage.vue'
 import DetailPage from '../components/DetailPage.vue'
+import LiveCallDashboard from '../components/LiveCallDashboard.vue'
 import { SIDEBAR_MODULES } from '../data/sidebarModules'
 import { getModulePath } from '../data/moduleListConfigs'
 
@@ -17,6 +18,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/admin/scorecard/create', component: ScorecardForm },
   { path: '/admin/scorecard/:id/edit', component: ScorecardForm },
   { path: '/dashboard/settings', component: DashboardSettings },
+  { path: '/calls/reports/live-dashboard', component: LiveCallDashboard },
 ]
 
 // One list route and one detail route per sidebar module.

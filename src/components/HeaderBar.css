@@ -429,12 +429,16 @@
 }
 
 /* Zoomed in to 125% or more (layout narrower than ~1160px; at 110% it is ~1240px wide on this screen):
-   profile shows only the avatar button.
+   profile shows only the avatar button, and two header icons are hidden.
    The dropdown works exactly the same, only the name text and caret are hidden. */
 @media (max-width: 1160px) {
   .top-nav-bar .user-name,
   .top-nav-bar .profile-drop-link .fa-caret-down { display: none !important; }
   .top-nav-bar .profile-img { margin-right: 0; }
+
+  /* also at 125%+: the Call Script and Find Duplicate Records icons are hidden to save room */
+  .top-nav-bar .hdr-call-script,
+  .top-nav-bar .hdr-find-duplicate { display: none !important; }
 
   /* avatar-only button: make it look and feel clickable */
   .top-nav-bar .profile-drop-link { cursor: pointer; }

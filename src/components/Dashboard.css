@@ -336,3 +336,15 @@
 }
 .og-dashboard .opr-content .opr-content-scroll-area { margin-left: -7px; margin-right: -12px; }
 .og-dashboard .opr-content .opr-content-scroll-area > .col-12 { padding: 0 5px 0 0; }
+
+/* Gear + three-dot buttons of the crumbs bar, as in the real page (.custom-btngrp .btn):
+   2px corners and an 8px gap after each button (incl. the last one, which keeps them off the right edge) */
+.og-dashboard .custom-btngrp .btn { margin-right: 8px; border-radius: 2px !important; }
+.og-dashboard .custom-btngrp .btn:hover { box-shadow: 0 0 2px 0 rgba(58, 59, 69, 0.15); }
+/* fine position match against the real page (measured at 1366px wide) */
+.og-dashboard .custom-btngrp > .btn { margin-right: 7.5px; }
+.og-dashboard .custom-btngrp .dropdown > .btn { margin-right: 10px; }
+
+/* Dashboard Selection menu (measured against the real one at 1366px): no highlighted row,
+   216px wide, right edge flush with the three-dot button */
+.og-dashboard .crumbs-btn-header .dropdown-menu { width: 216px; min-width: 216px; right: 10px; margin-top: 1px; padding-bottom: calc(0.5rem + 2px); box-sizing: border-box; }

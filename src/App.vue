@@ -31,8 +31,22 @@ const findPath = (item) => {
 }
 const sidebarItems = OG_SIDEBAR.map((item) => ({ ...item, to: findPath(item) }))
 
+// The module whose page is open is highlighted and moved to the top of the rail (as in the real CRM).
+const activeKey = computed(() => {
+  const path = route.path
+  if (path.startsWith('/calls/reports/')) return 'Call'
+  const hit = sidebarItems.find((item) => item.to !== '/' && (path === item.to || path.startsWith(`${item.to}/`)))
+  return hit ? hit.key : null
+})
+
+const orderedItems = computed(() => {
+  if (!activeKey.value) return sidebarItems
+  const active = sidebarItems.find((item) => item.key === activeKey.value)
+  return active ? [active, ...sidebarItems.filter((item) => item !== active)] : sidebarItems
+})
+
 const visibleItems = computed(() =>
-  isSearching.value ? sidebarItems.filter((item) => item.name.toLowerCase().includes(searchQuery.value)) : sidebarItems
+  isSearching.value ? orderedItems.value.filter((item) => item.name.toLowerCase().includes(searchQuery.value)) : orderedItems.value
 )
 </script>
 
@@ -58,7 +72,7 @@ const visibleItems = computed(() =>
           <li
             v-for="item in visibleItems"
             :key="item.key"
-            class="sidebar-nav-item"
+            :class="['sidebar-nav-item', { active: item.key === activeKey }]"
             @mouseenter="item.actions.length > 0 && showFlyout($event, item.actions)"
             @mouseleave="item.actions.length > 0 && hideFlyout()"
           >

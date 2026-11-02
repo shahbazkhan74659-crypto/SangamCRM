@@ -186,21 +186,8 @@ onBeforeUnmount(() => {
           </div>
         </li>
 
-        <!-- Live Call Dashboard -->
-        <li class="nav-item dropdown no-arrow">
-          <div class="nav-item dropdown no-arrow">
-            <a class="btn live-call-icon mt-2" title="Live Call Dashboard" role="button" href="#" @click.prevent>
-              <i class="fas fa-desktop text-white dial-icon" />
-              <span class="live-dashboard-icon">
-                <i class="fas fa-phone-alt text-white" />
-                <span class="iner-live-dashboard-icon"><i class="fas fa-circle text-white" /></span>
-              </span>
-            </a>
-          </div>
-        </li>
-
         <!-- Call Script -->
-        <li class="nav-item px-3 no-arrow">
+        <li class="nav-item px-3 no-arrow hdr-call-script">
           <div class="nav-item no-arrow">
             <a class="text-white trigger-script-modal" title="Call Script" href="#" @click.prevent>
               <img src="/image/script_icon.png" height="20" alt="" />
@@ -209,7 +196,7 @@ onBeforeUnmount(() => {
         </li>
 
         <!-- Find Duplicate Records -->
-        <li class="nav-item dropdown no-arrow">
+        <li class="nav-item dropdown no-arrow hdr-find-duplicate">
           <div class="nav-item dropdown no-arrow">
             <a class="dropdown-toggle nav-link" title="Find Duplicate Records" href="#" @click.prevent>
               <i class="far fa-file text-white" style="font-size: 15px" />

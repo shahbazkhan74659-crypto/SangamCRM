@@ -92,13 +92,16 @@ const amountOf = (entry) => (entry.amount === null || entry.amount === undefined
               <a
                 v-for="option in SELECTION_OPTIONS"
                 :key="option.label"
-                :class="['dropdown-item', { active: option.label === selection.label }]"
+                class="dropdown-item"
                 role="presentation"
                 href="#"
                 @click.prevent="choose(option)"
               >
                 {{ option.label }}
               </a>
+              <RouterLink class="dropdown-item" to="/calls/reports/live-dashboard" @click="menuOpen = false">
+                Live Call Dashboard
+              </RouterLink>
             </div>
           </div>
         </div>

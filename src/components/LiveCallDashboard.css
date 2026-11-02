@@ -1,0 +1,199 @@
+/* Live Call Dashboard — ported from the real CRM (live-dashboard.css + DataTables + shimmer rules).
+   Shares the Bootstrap-ish base in Dashboard.css (.og-dashboard); everything here is scoped under .og-live. */
+
+.og-live { background: #fff; }
+
+/* the real crumbs bar: breadcrumb left, "Select Branch" right */
+.og-live .crumbs-btn-header { justify-content: space-between; }
+.og-live .live-branch {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 0 10px;
+  width: auto;
+}
+.og-live .live-branch .col-form-label { margin: 0; padding: 0; font-size: 14px; color: #858796; white-space: nowrap; }
+.og-live .live-branch select {
+  width: 255px;
+  height: 31px;
+  padding: 0.25rem 1.75rem 0.25rem 0.5rem;
+  font-size: 14px;
+  color: #3a3b45;
+  background-color: #fff;
+  border: 1px solid #d1d3e2;
+  border-left: 3px solid #1cc88a;
+  border-radius: 0.2rem;
+  cursor: pointer;
+}
+.og-live .live-branch select:focus { outline: 0; box-shadow: 0 0 0 0.15rem rgba(78, 115, 223, 0.2); }
+
+.og-live .live-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 4px 20px 20px; }
+.og-live .live-error {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  font-weight: 600;
+}
+
+/* ---- shimmer placeholder (add-shimmer-sc-live-dash etc.) ---- */
+.og-live .live-shimmer-card { border: none; padding: 30px 30px 20px; }
+.og-live .live-shimmer-row { display: flex; gap: 14px; margin-bottom: 30px; }
+.og-live .live-shimmer-row > div { flex: 1; }
+.og-live .add-shimmer-sc-live-dash {
+  height: 74px;
+  animation: shimmer 28s infinite linear;
+  background: linear-gradient(to right, #e6e6e6 5%, #f5f5f5 25%, #e6e6e6 35%);
+  color: #eff1f300 !important;
+  border-left: 4px solid #bbb !important;
+  border-radius: 4px !important;
+  margin: 0 2px;
+}
+.og-live .live-shimmer-bar {
+  height: 22px;
+  width: 30%;
+  margin-bottom: 18px;
+  border-radius: 4px;
+  animation: shimmer 28s infinite linear;
+  background: linear-gradient(to right, #e6e6e6 5%, #f5f5f5 25%, #e6e6e6 35%);
+}
+.og-live .live-shimmer-table { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.og-live .table-header-shemmer {
+  width: 150px;
+  height: 24px;
+  display: inline-block;
+  border-radius: 4px;
+  animation: shimmer 28s infinite linear;
+  background: linear-gradient(to right, #e6e6e6 5%, #f5f5f5 25%, #e6e6e6 35%);
+}
+.og-live .live-shimmer-tr { display: flex; gap: 12px; width: 100%; }
+.og-live .add-tr-shimmer {
+  width: 150px;
+  height: 25px;
+  display: inline-block;
+  border-radius: 4px;
+  margin: 0 2px;
+  animation: shimmer 28s infinite linear;
+  background: linear-gradient(to right, #e6e6e6 5%, #f5f5f5 25%, #e6e6e6 35%);
+}
+@keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+
+/* ---- summary cards ---- */
+.og-live .scorecard-row { margin: 0; padding-top: 21px; padding-bottom: 24px; }
+.og-live .scorecard-row > .col { padding: 0 3px; }
+.og-live .list-group { display: flex; flex-direction: column; padding-left: 0; margin-bottom: 0; }
+.og-live .list-group-horizontal { flex-direction: row; }
+.og-live .list-group-item { position: relative; display: block; background-color: #fff; }
+.og-live .scorecard-ul { display: inline-flex; justify-content: space-between; width: 100%; list-style: none; margin: 0; }
+.og-live .scorecard-dashboard li { height: 80px; margin: 6px; }
+.og-live .scorecard-ul li { border: none; padding: 4px 4px; max-width: 180px; width: 100%; }
+.og-live .scorecard-width .scorecard-ul li { max-width: 50%; width: 100%; }
+.og-live .scorecard-dashboard .scorecard-li .card { height: 70px; }
+.og-live .scorecard-ul .card {
+  border-radius: 4px !important;
+  padding: 3px 5px !important;
+  border: none;
+  border-left: 3px solid #454545;
+  box-shadow: 0 0.125rem 0.5rem 0 rgba(58, 59, 69, 0.2);
+  cursor: pointer;
+}
+.og-live .scorecard-ul .card:hover { box-shadow: 0 0.125rem 0.25rem 0 rgba(120, 144, 156, 0.6) !important; }
+.og-live .getFieldScorecard { padding: 0; }
+.og-live .scorecard-title { display: flex; color: #454545; padding: 0; margin-top: 2px; }
+.og-live .scorecard-title label { margin: 0; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 74px; }
+.og-live .scorecard-count { padding: 0; }
+.og-live .scorecard-count span { font-size: 13px; font-weight: 800; margin: 3px 0 0 0; color: #454545; }
+/* value changed -> flash pale green, then fade back to white */
+.og-live .sc-row { border-radius: 3px; background-color: #fff; transition: background-color 0.6s ease; }
+.og-live .sc-row.sc-flash { background-color: #e2fcdf; transition: background-color 0.05s; }
+
+/* ---- tabs ---- */
+.og-live .nav-tabs { margin: 0 0 0 3px; border-bottom: 1px solid #e3e6f0; }
+.og-live .nav-tabs .nav-item { margin-bottom: -1px; }
+.og-live .nav-tabs .nav-link { color: #444; border: none; padding: 5px 0; margin-right: 20px; border-radius: 0; }
+.og-live .nav-tabs .nav-link:hover { color: #4e73df; }
+.og-live .nav-tabs .nav-link.active { color: #4e73df; background: #fff; border-bottom: 3px solid #4e73df; }
+.og-live .card-body.pb-1 { padding: 0.75rem 1.25rem 0.25rem 1.25rem; }
+.og-live #queueStatus { margin-top: 0; }
+
+/* ---- DataTables look ---- */
+.og-live .dataTables_wrapper { position: relative; clear: both; width: 100%; margin: 0 auto; }
+.og-live .dataTables_wrapper::after { content: ''; display: block; clear: both; visibility: hidden; height: 0; }
+.og-live .dt-buttons { float: left; position: relative; padding: 2px 0 8px 3px; }
+.og-live .dt-buttons .btn {
+  background: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 16px;
+  font-weight: 400;
+}
+.og-live .dt-buttons .btn i { margin-right: 4px; }
+.og-live .btn-outline-danger { color: #e74a3b; }
+.og-live .btn-outline-success { color: #1cc88a; }
+.og-live .btn-outline-primary { color: #4e73df; }
+.og-live .btn-outline-warning { color: #f6c23e; }
+.og-live .btn-outline-dark { color: #5a5c69; }
+.og-live .dt-buttons .btn:hover { background: #f5f5f5; }
+.og-live .dt-notice { margin-left: 10px; font-size: 13px; color: #1cc88a; font-weight: 700; }
+
+.og-live .dataTables_filter { float: right; text-align: right; padding: 4px 28px 0 0; color: #333; }
+.og-live .dataTables_filter input {
+  margin-left: 0.5em;
+  height: calc(1.5em + 0.5rem - 2px);
+  width: 168px;
+  padding: 0 6px;
+  line-height: 1.4;
+  background-color: #fff;
+  border: 1px solid #d1d3e2;
+  border-radius: 0.2rem;
+}
+.og-live .dataTables_filter input:focus { outline: 0; border-color: #4e73df; }
+
+.og-live .dt-scroll-x { clear: both; overflow-x: auto; margin: 0 0 0 3px; }
+.og-live table.dataTable { width: 100%; margin: 0 auto; clear: both; border-collapse: separate; border-spacing: 0; box-sizing: content-box; }
+.og-live table.dataTable.table-bordered { border: 1px solid #ddd; border-radius: 6px; }
+.og-live table.dataTable th,
+.og-live table.dataTable td { box-sizing: content-box; white-space: nowrap; cursor: default; border: 0; }
+.og-live table.dataTable thead th {
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 17px 4px 4px;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  background-color: #fff;
+  text-align: left;
+  vertical-align: bottom;
+  color: #333;
+}
+.og-live table.dataTable thead th:last-child { border-right: 0; }
+.og-live table.dataTable thead th img { width: 14px; height: 14px; margin-right: 2px; vertical-align: -2px; }
+.og-live table.dataTable thead .sorting,
+.og-live table.dataTable thead .sorting_asc,
+.og-live table.dataTable thead .sorting_desc { cursor: pointer; background-repeat: no-repeat; background-position: center right; }
+.og-live table.dataTable thead .sorting { background-image: url('/image/sort_both.png'); }
+.og-live table.dataTable thead .sorting_asc { background-image: url('/image/sort_asc.png'); }
+.og-live table.dataTable thead .sorting_desc { background-image: url('/image/sort_desc.png'); }
+.og-live table.dataTable thead th.text-center { text-align: center; }
+.og-live table.dataTable tbody td { padding: 8px; font-size: 13px; color: #444; border-top: 1px solid #ddd; background: #fff; border-right: 0; }
+.og-live table.dataTable tbody tr:first-child td { border-top: 0; }
+.og-live table.dataTable tbody tr:hover td { background: #f5f5f5; }
+.og-live table.dataTable td.dataTables_empty { text-align: center; font-size: 14px; color: #333; background-color: #fff; }
+.og-live table.dataTable td.text-center,
+.og-live table.dataTable th.text-center { text-align: center; }
+.og-live table.dataTable tfoot th { padding: 4px 8px; font-weight: 700; font-size: 13px; border-top: 1px solid #ddd; background: #fff; text-align: left; color: #333; }
+.og-live table.dataTable tfoot th.text-center { text-align: center; }
+.og-live table.dataTable tfoot th + th { border-left: 1px solid #ddd; }
+.og-live .dataTables_info { clear: both; float: left; padding: 5px 0 6px 3px; color: #333; font-size: 14px; }
+.og-live .dataTables_wrapper { padding-bottom: 0; }
+
+/* the queue table keeps the default (larger) header text; the agent table's headers are 12px (set by the real page's headerCallback) */
+.og-live #queue-table thead th { font-size: 15px; padding: 4px 22px 4px 8px; }
+.og-live #queue-table tbody td, .og-live #queue-table tfoot th { font-size: 14px; }
+.og-live #agent-table thead th { white-space: normal; }
+
+.og-live #agent-table thead tr:nth-child(2) th { font-size: 15px; padding: 2px 4px; }

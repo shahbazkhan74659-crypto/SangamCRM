@@ -186,6 +186,10 @@
   list-style: none;
 }
 
+.sidebar-nav-item.active {
+  background-color: rgba(7, 7, 7, 0.06);
+}
+
 .sidebar-nav-link {
   display: flex;
   align-items: center;
