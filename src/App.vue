@@ -73,7 +73,7 @@ const visibleItems = computed(() =>
           <li
             v-for="item in visibleItems"
             :key="item.key"
-            :class="['sidebar-nav-item', { active: item.key === activeKey }]"
+            :class="['sidebar-nav-item', { active: item.key === activeKey, 'has-create': item.create }]"
             @mouseenter="item.actions.length > 0 && showFlyout($event, item.actions)"
             @mouseleave="item.actions.length > 0 && hideFlyout()"
           >
@@ -81,14 +81,13 @@ const visibleItems = computed(() =>
               <img class="sidebar-nav-img" :src="`/sidebar-icons/${item.key}.png`" :alt="item.name" loading="lazy" />
               <span class="sidebar-nav-link-text">{{ item.name }}</span>
             </RouterLink>
+            <button v-if="item.create" type="button" class="sidebar-nav-create" :title="item.createLabel || `Create ${item.name}`" @click.stop.prevent>
+              <i class="fas fa-plus" aria-hidden="true" />
+            </button>
           </li>
         </ul>
       </div>
       <div class="sidebar-footer">
-        <RouterLink to="/" class="sidebar-footer-link">
-          <span class="sidebar-footer-icon"><i class="fas fa-home" aria-hidden="true" /></span>
-          <span class="sidebar-footer-label">Home</span>
-        </RouterLink>
         <button type="button" class="sidebar-footer-link">
           <span class="sidebar-footer-icon"><i class="fa fa-bullhorn" aria-hidden="true" /></span>
           <span class="sidebar-footer-label">Group Notices</span>

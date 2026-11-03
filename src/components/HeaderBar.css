@@ -440,6 +440,9 @@
   .top-nav-bar .hdr-call-script,
   .top-nav-bar .hdr-find-duplicate { display: none !important; }
 
+  /* also at 125%+: the Global Search gets a little shorter (18rem -> 12rem) to leave room for future header icons */
+  .top-nav-bar .navbar-search { width: 12rem; }
+
   /* avatar-only button: make it look and feel clickable */
   .top-nav-bar .profile-drop-link { cursor: pointer; }
   .top-nav-bar .profile-drop-link .profile-img {

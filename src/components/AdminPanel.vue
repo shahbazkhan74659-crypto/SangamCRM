@@ -1,142 +1,162 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { ADMIN_PANEL_GROUPS, ADMIN_PANEL_TINTS } from '../data/adminPanelConfig'
-import AdminPanelSkeleton from './AdminPanelSkeleton.vue'
+import { ADMIN_PANEL_SECTIONS, ADMIN_CONTENT_KEYWORDS } from '../data/adminPanelPage'
 
-const SECTION_LINKS = {
-  Scorecard: '/admin/scorecard',
-}
-
-function filterGroup(group, query) {
-  if (!query) return group
-  if (group.label.toLowerCase().includes(query)) return group
-  const sections = group.sections.filter(
-    (section) =>
-      section.title.toLowerCase().includes(query) ||
-      section.bullets.some((bullet) => bullet.toLowerCase().includes(query))
-  )
-  return sections.length ? { ...group, sections } : null
-}
+// Exact copy of the live CRM's /admin/panel: same markup, classes, copy and client-side search.
+// Hrefs are the real paths; only routes that exist in this app navigate, the rest are inert.
+const ROUTES = { '/admin/scorecard-settings': '/admin/scorecard' }
 
 const query = ref('')
-const loading = ref(true)
+const searchInput = ref(null)
+const sectionRefs = ref([])
+const stuck = ref([])
+
+const normalize = (id) => id.toLowerCase().replace(/ /g, '')
+
+// Same matching as admin-panel-search.js: an entry is shown when any of its keywords contains the text.
+const matchedIds = computed(() => {
+  const q = query.value.toLowerCase()
+  if (!q) return null
+  const ids = new Set()
+  for (const [id, words] of Object.entries(ADMIN_CONTENT_KEYWORDS)) {
+    if (words.some((w) => w.toLowerCase().includes(q))) ids.add(normalize(id))
+  }
+  return ids
+})
+
+const visibleSections = computed(() =>
+  ADMIN_PANEL_SECTIONS.map((section) => ({
+    ...section,
+    items: matchedIds.value ? section.items.filter((i) => matchedIds.value.has(normalize(i.id))) : section.items,
+  })).filter((s) => s.items.length > 0)
+)
+const noResults = computed(() => matchedIds.value !== null && visibleSections.value.length === 0)
+
+// Section headings pin under the card header while their section scrolls past (admin-panel-search.js).
+const updateSticky = () => {
+  stuck.value = sectionRefs.value.map((el) => {
+    if (!el) return false
+    const rect = el.getBoundingClientRect()
+    return rect.top < 130 && rect.top + rect.height >= 130
+  })
+}
+
+const onKeydown = (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+    e.preventDefault()
+    searchInput.value?.focus()
+  }
+}
+
+const go = (e, href) => {
+  if (!ROUTES[href]) e.preventDefault()
+}
+
+// Quick scroll: slide-out category list that jumps to a section.
+const root = ref(null)
 const navOpen = ref(false)
-const groupRefs = {}
-let timer = null
+const activeSection = ref('')
+
+const jumpTo = async (title) => {
+  navOpen.value = false
+  if (query.value) query.value = ''
+  await nextTick()
+  const el = [...root.value.querySelectorAll('.searchDiv')].find((d) => d.dataset.section === title)
+  if (el) {
+    root.value.scrollTo({ top: el.offsetTop - 50, behavior: 'smooth' })
+    activeSection.value = title
+  }
+}
+
+// Highlight the category whose section is currently under the pinned header.
+const updateActive = () => {
+  const current = sectionRefs.value.findIndex((el) => el && el.getBoundingClientRect().bottom > 130)
+  if (current >= 0 && visibleSections.value[current]) activeSection.value = visibleSections.value[current].title
+}
+
+const onScroll = () => {
+  updateSticky()
+  updateActive()
+}
 
 onMounted(() => {
-  timer = setTimeout(() => (loading.value = false), 1000)
+  document.addEventListener('keydown', onKeydown)
+  nextTick(updateSticky)
 })
-onBeforeUnmount(() => clearTimeout(timer))
-
-const visibleGroups = computed(() => {
-  const q = query.value.trim().toLowerCase()
-  return ADMIN_PANEL_GROUPS.map((group) => filterGroup(group, q)).filter(Boolean)
-})
-
-const setGroupRef = (label) => (el) => {
-  if (el) groupRefs[label] = el
-  else delete groupRefs[label]
-}
-
-const jumpToCategory = async (label) => {
-  navOpen.value = false
-  if (query.value.trim()) query.value = ''
-  await nextTick()
-  groupRefs[label]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
+onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <AdminPanelSkeleton v-if="loading" />
-
-  <div v-else class="admin-panel-page">
-    <div class="ap-subheader">
-      <div class="ap-subheader-left">
-        <span class="ap-title-dot" />
-        <span class="ap-title">Admin Panel</span>
-        <span class="ap-title-sep">|</span>
-        <span class="ap-subtitle">System Configuration &amp; Preferences</span>
+  <div ref="root" class="og-admin-panel" @scroll="onScroll">
+    <div class="card admin-card-height">
+      <div class="card-header sticky">
+        <div class="row">
+          <div class="col-md-9 admin-card-hd">
+            <span class="card-heading">Admin Panel</span>
+          </div>
+          <div class="col-md-3 search-input icon-btngrp">
+            <i class="fas fa-search" />
+            <input
+              id="panel-search"
+              ref="searchInput"
+              v-model="query"
+              type="text"
+              name="panel-search"
+              class="form-control form-control-sm pop-on-hover"
+              placeholder="Search (Ctrl + F)"
+              autocomplete="off"
+            />
+          </div>
+        </div>
       </div>
-      <div class="ap-search">
-        <svg class="ap-search-icon" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
-          <path
-            fill="currentColor"
-            d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"
-          />
-        </svg>
-        <input v-model="query" type="text" placeholder="Search settings..." />
-        <kbd class="ap-search-kbd">Ctrl F</kbd>
+      <div id="detailed-view" class="card-body collapse show">
+        <div class="row admin-list marquee-visible main-container-element mt-5">
+          <div
+            v-for="(section, index) in visibleSections"
+            :key="section.title"
+            :ref="(el) => (sectionRefs[index] = el)"
+            :data-section="section.title"
+            class="col-sm-6 col-md-4 col-lg-4 mb-2 searchDiv"
+          >
+            <span :class="['heading', { 'sticky-admin-headers': stuck[index] }]">
+              <i :class="[section.icon, 'pr-2']" />{{ section.title }}
+            </span>
+            <div class="border-line" />
+            <ul class="listing">
+              <li v-for="item in section.items" :key="item.id" class="searchingLi">
+                <RouterLink v-if="ROUTES[item.href]" :to="ROUTES[item.href]" :data-id="item.id">{{ item.title }}</RouterLink>
+                <a v-else :href="item.href" :data-id="item.id" @click="go($event, item.href)">{{ item.title }}</a>
+                <span class="admin-sub-part">
+                  <ul>
+                    <li v-for="bullet in item.bullets" :key="bullet">{{ bullet }}</li>
+                  </ul>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div v-if="noResults" class="no-results col-md-12">No results found</div>
+        </div>
       </div>
     </div>
 
-    <button
-      type="button"
-      :class="['ap-nav-toggle', { active: navOpen }]"
-      @click="navOpen = !navOpen"
-    >
-      <i class="fas fa-list-ul" aria-hidden="true" />
-      <span>Categories</span>
+    <button type="button" :class="['quick-scroll-toggle', { active: navOpen }]" title="Quick scroll" @click="navOpen = !navOpen">
+      <i class="fas fa-list-ul" />
+      <span>Quick Scroll</span>
     </button>
-
-    <div :class="['ap-nav-panel', { active: navOpen }]">
-      <div class="ap-nav-header">Categories</div>
-      <ul class="ap-nav-list">
-        <li v-for="group in ADMIN_PANEL_GROUPS" :key="group.label" class="ap-nav-item">
-          <button type="button" class="ap-nav-link" @click="jumpToCategory(group.label)">
-            <i :class="['fas', group.icon]" aria-hidden="true" />
-            {{ group.label }}
+    <div :class="['quick-scroll-panel', { active: navOpen }]">
+      <div class="quick-scroll-header">Quick Scroll</div>
+      <ul class="quick-scroll-list">
+        <li v-for="section in ADMIN_PANEL_SECTIONS" :key="section.title">
+          <button
+            type="button"
+            :class="['quick-scroll-link', { current: activeSection === section.title }]"
+            @click="jumpTo(section.title)"
+          >
+            <i :class="section.icon" />
+            {{ section.title }}
           </button>
         </li>
       </ul>
-    </div>
-
-    <div class="ap-scroll">
-      <div class="ap-grid">
-        <div
-          v-for="group in visibleGroups"
-          :key="group.label"
-          :ref="setGroupRef(group.label)"
-          class="ap-col"
-        >
-          <div class="ap-group-heading">
-            <span
-              class="ap-group-icon"
-              :style="{
-                background: ADMIN_PANEL_TINTS[group.tint].bg,
-                borderColor: ADMIN_PANEL_TINTS[group.tint].border,
-                color: ADMIN_PANEL_TINTS[group.tint].icon,
-              }"
-            >
-              <i :class="['fas', group.icon]" aria-hidden="true" />
-            </span>
-            <span>{{ group.label }}</span>
-          </div>
-          <ul class="ap-sections">
-            <li v-for="section in group.sections" :key="section.title" class="ap-section">
-              <RouterLink
-                v-if="SECTION_LINKS[section.title]"
-                :to="SECTION_LINKS[section.title]"
-                class="ap-section-title"
-              >
-                {{ section.title }}
-                <i class="fas fa-chevron-right ap-section-chevron" aria-hidden="true" />
-              </RouterLink>
-              <button v-else type="button" class="ap-section-title">
-                {{ section.title }}
-                <i class="fas fa-chevron-right ap-section-chevron" aria-hidden="true" />
-              </button>
-              <ul class="ap-bullets">
-                <li v-for="bullet in section.bullets" :key="bullet">{{ bullet }}</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <div v-if="visibleGroups.length === 0" class="ap-empty">
-          No settings match &ldquo;{{ query }}&rdquo;.
-        </div>
-      </div>
     </div>
   </div>
 </template>

@@ -1,373 +1,294 @@
-/* Measurements captured from the live CRM's Admin Panel
-   (see ../../../AdminPanel-Analysis.md). */
-
-.admin-panel-page {
+/* Admin Panel: rules copied from the live CRM (app.css + admin-panel.css), scoped to this page. */
+.og-admin-panel {
+  --gray-dark: #5a5c69;
+  --crm-theme-color: #3a5199;
+  --border-color: #e3e6f0;
+  --input-border-color: #d1d3e2;
+  --av-white: #ffffff;
+  --header-text-color: #5f5f5f;
+  --icon-btn-i-color: #5f5f5f;
   position: fixed;
   top: 50px;
   left: 55px;
   right: 0;
   bottom: 31px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #fff;
+  color: #444;
+  font-size: 14px;
 }
 
-.ap-subheader {
-  flex-shrink: 0;
-  height: 42px;
-  padding: 0 24px;
+/* bootstrap grid pieces the page uses */
+.og-admin-panel .row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #fff;
-  border-bottom: 1px solid #e3e6f0;
-  box-shadow: rgb(95, 95, 95) 0px -4px 8px 0px;
-  z-index: 2;
+  flex-wrap: wrap;
+  margin-right: -0.75rem;
+  margin-left: -0.75rem;
 }
-
-.ap-subheader-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+.og-admin-panel [class*='col-'] {
+  position: relative;
+  width: 100%;
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
 }
-
-.ap-title-dot {
-  flex-shrink: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #3a5199;
+@media (min-width: 576px) {
+  .og-admin-panel .col-sm-6 { flex: 0 0 50%; max-width: 50%; }
 }
-
-.ap-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #1e293b;
-  white-space: nowrap;
+@media (min-width: 768px) {
+  .og-admin-panel .col-md-3 { flex: 0 0 25%; max-width: 25%; }
+  .og-admin-panel .col-md-4 { flex: 0 0 33.33333%; max-width: 33.33333%; }
+  .og-admin-panel .col-md-9 { flex: 0 0 75%; max-width: 75%; }
+  .og-admin-panel .col-md-12 { flex: 0 0 100%; max-width: 100%; }
 }
-
-.ap-title-sep {
-  color: #cbd5e1;
-  font-size: 13px;
-  font-weight: 400;
+@media (min-width: 992px) {
+  .og-admin-panel .col-lg-4 { flex: 0 0 33.33333%; max-width: 33.33333%; }
 }
+.og-admin-panel .mt-5 { margin-top: 3rem !important; }
+.og-admin-panel .mb-2 { margin-bottom: 0.5rem !important; }
+.og-admin-panel .pr-2 { padding-right: 0.5rem !important; }
 
-.ap-subtitle {
-  font-size: 12px;
-  font-weight: 500;
-  color: #64748b;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ap-search {
+/* card */
+.og-admin-panel .card {
   position: relative;
   display: flex;
-  align-items: center;
-  flex-shrink: 0;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 0;
+  border-radius: 0;
 }
-
-.ap-search-icon {
-  position: absolute;
-  left: 10px;
-  color: #94a3b8;
-  pointer-events: none;
+.og-admin-panel .card-body {
+  flex: 1 1 auto;
+  padding: 7px 1.25rem 1.25rem;
 }
-
-.ap-search input {
-  width: 260px;
-  height: 32px;
-  box-sizing: border-box;
-  padding: 4px 56px 4px 32px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  font-size: 13px;
-  color: #1e293b;
-  background: #f8fafc;
-  outline: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.ap-search input::placeholder {
-  color: #94a3b8;
-}
-
-.ap-search input:hover {
-  background: #f1f5f9;
-}
-
-.ap-search input:focus {
+.og-admin-panel .card-header {
+  text-align: left;
+  border-radius: 0 !important;
+  border-bottom: none;
+  padding: 5px 10px 5px 21px;
   background: #fff;
-  border-color: #3a5199;
-  box-shadow: 0 0 0 1px rgba(58, 81, 153, 0.15);
+  color: var(--header-text-color);
 }
-
-.ap-search-kbd {
-  position: absolute;
-  right: 8px;
-  padding: 2px 6px;
-  font-size: 9px;
-  font-weight: 700;
-  font-family: inherit;
-  color: #94a3b8;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 4px;
-  pointer-events: none;
-}
-
-.ap-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.ap-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.ap-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 24px;
-  row-gap: 28px;
-  padding: 24px;
-}
-
-.ap-empty {
-  grid-column: 1 / -1;
-  padding: 40px 0;
-  text-align: center;
-  font-size: 14px;
-  color: #7c7c7c;
-}
-
-.ap-group-heading {
+.og-admin-panel .card-header.sticky {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 1001;
+  margin: 0 -4px;
+  box-shadow: 0 -4px 8px 0;
+}
+
+/* header search */
+.og-admin-panel .search-input {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  gap: 10px;
-  padding-top: 10px;
-  padding-bottom: 12px;
-  margin-top: -10px;
-  background: #fff;
-  border-bottom: 1px solid #f1f5f9;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 18px;
-  letter-spacing: 0.06em;
-  color: #1e293b;
-  text-transform: uppercase;
-  transition: box-shadow 0.15s ease;
 }
-
-.ap-group-icon {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
+.og-admin-panel .search-input .fa-search {
+  position: absolute;
+  right: 30px;
+  font-size: small;
+  color: var(--icon-btn-i-color);
 }
-
-.ap-sections {
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.og-admin-panel .search-input input {
+  margin-right: 10px;
+  padding-left: 5px;
+  padding-right: 25px;
+  border: 1px solid var(--input-border-color);
+  outline: 0;
 }
-
-.ap-section {
-  padding: 8px;
-  margin: 0 -8px;
-  border-radius: 8px;
-  transition: background-color 0.15s ease;
-}
-
-.ap-section:hover {
-  background-color: rgba(248, 250, 252, 0.8);
-}
-
-.ap-section-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0 0 6px;
-  padding: 0;
-  border: none;
-  background: none;
+.og-admin-panel .form-control {
+  display: block;
+  width: 100%;
+  color: #6e707e;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #d1d3e2;
+  border-radius: 0.35rem;
   font-family: inherit;
-  font-size: 13px;
+}
+.og-admin-panel .form-control-sm {
+  height: calc(1.5em + 0.5rem + 2px);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-radius: 0.2rem;
+}
+.og-admin-panel .pop-on-hover {
+  display: inline-block;
+  vertical-align: middle;
+  transform: perspective(1px) translateZ(0);
+  box-shadow: 0 0 1px transparent;
+}
+
+/* admin-panel.css */
+.og-admin-panel .admin-card-height { min-height: 85vh; }
+.og-admin-panel .card-heading {
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  font-size: 16px;
+  color: var(--gray-dark);
+}
+.og-admin-panel .admin-card-height .card-header { border-bottom: 1px solid var(--border-color); }
+.og-admin-panel .border-line { height: 2px; margin-top: 10px; }
+.og-admin-panel .admin-list { text-align: center; margin: 0 24px; }
+@media (min-width: 768px) {
+  .og-admin-panel .admin-list { text-align: left !important; }
+}
+.og-admin-panel .admin-card-hd { display: flex; align-items: center; }
+.og-admin-panel .admin-list .heading {
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #111;
+  border-bottom: 2px solid #e5e5e5;
+  padding-bottom: 10px;
+  display: inline-block;
+  width: 100%;
+}
+.og-admin-panel .admin-sub-part ul li {
+  font-size: 14px;
+  color: #7c7c7c;
   font-weight: 600;
-  line-height: 20px;
-  color: #2563eb;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.15s ease;
+  list-style: initial;
+  margin: 5px !important;
 }
-
-.ap-section-title:hover {
-  color: #4338ca;
-  text-decoration: underline;
-}
-
-.ap-section-chevron {
-  font-size: 10px;
-  color: #94a3b8;
-  opacity: 0;
-  transform: translateX(-2px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.ap-section-title:hover .ap-section-chevron {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.ap-bullets {
-  list-style: disc inside;
+.og-admin-panel .admin-list ul {
+  font-size: 16px;
+  list-style-type: none;
   margin: 0;
-  padding-left: 2px;
+  padding-left: 0;
+}
+.og-admin-panel .admin-list .admin-sub-part ul {
+  margin-left: 15px !important;
+  padding-left: 15px;
+}
+.og-admin-panel .admin-list ul li { margin: 20px 0; }
+.og-admin-panel .admin-list a {
+  color: var(--crm-theme-color);
+  text-decoration: none;
+  font-weight: 700 !important;
+}
+.og-admin-panel .admin-list a:focus,
+.og-admin-panel .admin-list a:hover {
+  color: #2c7bd0;
+  cursor: pointer;
+}
+.og-admin-panel .no-results { text-align: center; font-size: 16px; }
+.og-admin-panel .sticky-admin-headers {
+  position: fixed;
+  background: var(--av-white);
+  top: 90px;
+  width: 390px;
+  padding-top: 8px;
 }
 
-.ap-bullets li {
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: #64748b;
-  margin: 4px 0;
-}
-
-/* Category jump sidebar — same docked-tab/slide-out mechanism as the live
-   CRM's "Related Modules" panel (see the session's sidebar analysis),
-   repurposed here to list the 10 Admin Panel categories and scroll to
-   whichever one is picked instead of swapping content. */
-
-.ap-nav-toggle {
+/* Quick scroll: slide-out category list (OG theme: navy #3a5199 header, white card, Nunito) */
+.og-admin-panel .quick-scroll-toggle {
   position: fixed;
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  z-index: 15;
+  z-index: 1010;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   width: 26px;
   padding: 10px 2px;
-  background: #3a5199;
+  background: var(--crm-theme-color);
   color: #fff;
-  border: none;
-  border-radius: 4px 0 0 4px;
+  border: 0;
+  border-radius: 5px 0 0 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  font-family: 'Nunito', sans-serif;
   cursor: pointer;
-  transition: right 0.4s ease;
+  transition: right 0.3s ease, background 0.15s ease;
 }
-
-.ap-nav-toggle.active {
-  right: 235px;
-}
-
-.ap-nav-toggle i {
-  font-size: 13px;
-}
-
-.ap-nav-toggle span {
+.og-admin-panel .quick-scroll-toggle:hover { background: #2f4380; }
+.og-admin-panel .quick-scroll-toggle.active { right: 230px; }
+.og-admin-panel .quick-scroll-toggle i { font-size: 12px; }
+.og-admin-panel .quick-scroll-toggle span {
   writing-mode: vertical-rl;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.8px;
 }
-
-.ap-nav-panel {
+.og-admin-panel .quick-scroll-panel {
   position: fixed;
   top: 50px;
   right: 0;
   bottom: 31px;
-  width: 235px;
+  width: 230px;
+  z-index: 1009;
   background: #fff;
-  border-left: 1px solid #e3e6f0;
-  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.12);
+  border-left: 1px solid #ddd;
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.2);
+  font-family: 'Nunito', sans-serif;
   transform: translateX(100%);
-  transition: transform 0.4s ease;
-  z-index: 14;
+  transition: transform 0.3s ease;
   overflow-y: auto;
 }
-
-.ap-nav-panel.active {
-  transform: translateX(0);
+.og-admin-panel .quick-scroll-panel.active { transform: translateX(0); }
+.og-admin-panel .quick-scroll-header {
+  padding: 8px 12px;
+  background: var(--crm-theme-color);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
 }
-
-.ap-nav-header {
-  padding: 7.5px 8px;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 600;
-  color: #111827;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.ap-nav-list {
+.og-admin-panel .quick-scroll-list {
   list-style: none;
   margin: 0;
   padding: 4px 0;
 }
-
-.ap-nav-link {
+.og-admin-panel .quick-scroll-list li { margin: 0; }
+.og-admin-panel .quick-scroll-link {
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
   padding: 10px 16px;
-  border: none;
+  border: 0;
+  border-left: 3px solid transparent;
   background: transparent;
-  font-size: 14px;
   color: #444;
+  font-family: inherit;
+  font-size: 14px;
   text-align: left;
   cursor: pointer;
 }
-
-.ap-nav-link i {
-  width: 16px;
-  flex-shrink: 0;
-  font-size: 13px;
-  color: #3a5199;
+.og-admin-panel .quick-scroll-link i {
+  width: 18px;
+  text-align: center;
+  color: var(--crm-theme-color);
 }
-
-.ap-nav-link:hover {
+.og-admin-panel .quick-scroll-link:hover {
   background: #f5f6fa;
-  color: #3a5199;
+  color: var(--crm-theme-color);
+}
+.og-admin-panel .quick-scroll-link.current {
+  background: rgba(7, 7, 7, 0.06);
+  border-left-color: var(--crm-theme-color);
+  color: var(--crm-theme-color);
+  font-weight: 700;
 }
 
-@media (max-width: 991px) {
-  .ap-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* No visible scrollbar on the Admin Panel (it still scrolls with wheel, touch, keys and Quick Scroll) */
+.og-admin-panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.og-admin-panel::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
-@media (max-width: 639px) {
-  .ap-grid {
-    grid-template-columns: 1fr;
-    padding: 16px;
-  }
-
-  .ap-subheader {
-    padding: 0 16px;
-  }
-
-  .ap-search input {
-    width: 160px;
-  }
+/* No overscroll bounce / glow: scrolling past the top or bottom must not pull the content away from the header */
+.og-admin-panel,
+.og-admin-panel .quick-scroll-panel {
+  overscroll-behavior: none;
 }
