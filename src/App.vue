@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import HeaderBar from './components/HeaderBar.vue'
 import Footer from './components/Footer.vue'
+import CelebrationReminder from './components/CelebrationReminder.vue'
 import { SIDEBAR_MODULES } from './data/sidebarModules'
 import { OG_SIDEBAR } from './data/ogSidebar'
 import { getModulePath } from './data/moduleListConfigs'
@@ -109,6 +110,7 @@ const visibleItems = computed(() =>
 
     <RouterView :key="route.fullPath" />
     <Footer />
+    <CelebrationReminder />
   </div>
 </template>
 

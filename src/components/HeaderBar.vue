@@ -205,15 +205,6 @@ onBeforeUnmount(() => {
           </div>
         </li>
 
-        <!-- Celebration -->
-        <li id="celebration-notification-li" class="nav-item dropdown no-arrow mx-1">
-          <div class="nav-item dropdown no-arrow notification-dropdown">
-            <a class="dropdown-toggle nav-link notification-link celebration-conatin" title="Celebration" href="#" @click.prevent>
-              <i class="fas fa-birthday-cake text-white" />
-            </a>
-          </div>
-        </li>
-
         <!-- Attendance: Clock In / Clock Out + working hours -->
         <li id="mark-attendance-li" class="nav-item dropdown no-arrow mx-3">
           <div class="nav-item dropdown no-arrow attendance-dropdown">
