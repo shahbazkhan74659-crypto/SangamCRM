@@ -7,6 +7,7 @@ import ScorecardForm from '../components/ScorecardForm.vue'
 import DashboardSettings from '../components/DashboardSettings.vue'
 import ModuleListPage from '../components/ModuleListPage.vue'
 import DetailPage from '../components/DetailPage.vue'
+import ApprovalManagementList from '../components/ApprovalManagementList.vue'
 import LiveCallDashboard from '../components/LiveCallDashboard.vue'
 import { SIDEBAR_MODULES } from '../data/sidebarModules'
 import { getModulePath } from '../data/moduleListConfigs'
@@ -14,6 +15,7 @@ import { getModulePath } from '../data/moduleListConfigs'
 const routes: RouteRecordRaw[] = [
   { path: '/', component: Dashboard },
   { path: '/admin/panel', component: AdminPanel },
+  { path: '/admin/approval-managements', component: ApprovalManagementList },
   { path: '/admin/scorecard', component: ScorecardConfig },
   { path: '/admin/scorecard/create', component: ScorecardForm },
   { path: '/admin/scorecard/:id/edit', component: ScorecardForm },

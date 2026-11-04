@@ -1,3 +1,5 @@
+/* Old list-view styling; scoped so it never applies inside the live-CRM-copied #listview-app pages. */
+@scope (body) to (#listview-app) {
 .module-list-page {
   position: fixed;
   top: 50px;
@@ -547,4 +549,6 @@
 .ag-lv-pag-btn--page.active {
   background: #3a5199;
   color: #fff;
+}
+
 }

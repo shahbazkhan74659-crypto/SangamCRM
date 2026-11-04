@@ -4,7 +4,10 @@ import { ADMIN_PANEL_SECTIONS, ADMIN_CONTENT_KEYWORDS } from '../data/adminPanel
 
 // Exact copy of the live CRM's /admin/panel: same markup, classes, copy and client-side search.
 // Hrefs are the real paths; only routes that exist in this app navigate, the rest are inert.
-const ROUTES = { '/admin/scorecard-settings': '/admin/scorecard' }
+const ROUTES = {
+  '/admin/scorecard-settings': '/admin/scorecard',
+  '/admin/approval-managements': '/admin/approval-managements',
+}
 
 const query = ref('')
 const searchInput = ref(null)
