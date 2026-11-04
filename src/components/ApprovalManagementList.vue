@@ -1,5 +1,6 @@
 <script setup>
 import { computed, markRaw, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { useRouter } from 'vue-router'
 import { AgGridVue } from 'ag-grid-vue3'
 import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community'
 import 'ag-grid-community/styles/ag-grid.css'
@@ -21,6 +22,7 @@ ModuleRegistry.registerModules([AllCommunityModule])
 // Admin > Approval Managements list: the live CRM's list view (/admin/approval-managements).
 // Markup, class names, sizing rules and CSS come from the live page (styles/og-listview.css).
 const rows = APPROVAL_ROWS
+const router = useRouter()
 const loading = ref(true)
 
 // ---- sizing: the live CRM derives grid heights from the page font size (32/14 and 40/14 em) ----
@@ -49,6 +51,9 @@ const sameDay = (d, iso) => {
   return d.getFullYear() === y && d.getMonth() + 1 === m && d.getDate() === day
 }
 const context = {
+  openRecord(row) {
+    router.push(`/admin/approval-managements/${row.id}`)
+  },
   favorites,
   sortingFavourites,
   toggleFavorite(id) {

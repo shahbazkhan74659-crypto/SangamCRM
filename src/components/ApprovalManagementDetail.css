@@ -1,0 +1,338 @@
+/* Approval Management detail view, measured against the live CRM at 1366x633 (content width 1356).
+   Everything is scoped to .og-apd; the minimal Bootstrap 4 pieces the markup relies on are re-declared. */
+.og-apd {
+  --crm-theme-color: #3a5199;
+  --bg-smokewhite: #f5f5f5;
+  --header-text-color: #5f5f5f;
+  position: fixed;
+  top: 49px; /* crumbs bar starts 1px under the 50px top bar */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 4px 20px 58px; /* #content-wrapper: 0 4px 0 58px, 20px bottom margin */
+  background: #fff;
+  box-sizing: border-box;
+  font-family: Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20.3px;
+  color: #111827;
+  text-align: left;
+}
+.og-apd *,
+.og-apd *::before,
+.og-apd *::after { box-sizing: border-box; }
+.og-apd a { text-decoration: none; }
+.og-apd .apd-missing { padding: 40px 0 0 20px; color: #5a5c69; }
+
+/* ---- Bootstrap grid (12 col; the CRM uses 12px row gutters, columns carry no padding) ---- */
+.og-apd .row { display: flex; flex-wrap: wrap; margin-left: -12px; margin-right: -12px; }
+.og-apd .row.mx-0,
+.og-apd [class*='col-md-']:not(.col-md-12) > .row { margin-left: 0; margin-right: 0; }
+.og-apd .col,
+.og-apd [class*='col-md-'] { position: relative; width: 100%; min-width: 0; }
+.og-apd .col { flex: 1 0 0; }
+.og-apd .col-md-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+.og-apd .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+.og-apd .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+.og-apd .col-md-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+.og-apd .col-md-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+.og-apd .col-md-12 { flex: 0 0 100%; max-width: 100%; }
+.og-apd .mt-0 { margin-top: 0 !important; }
+.og-apd .mt-1 { margin-top: 4px !important; }
+.og-apd .my-1 { margin-top: 4px !important; margin-bottom: 4px !important; }
+.og-apd .ml-3 { margin-left: 16px !important; }
+.og-apd .pt-0 { padding-top: 0 !important; }
+.og-apd .pb-2 { padding-bottom: 8px !important; }
+.og-apd .pl-4 { padding-left: 24px !important; }
+.og-apd .pr-5 { padding-right: 48px !important; }
+
+/* ---- crumbs bar: fixed in the live page, sticky here (x=50, 1310 wide, 39.3 tall) ---- */
+.og-apd .sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  height: 39.2969px;
+  margin: 0 -8px 0.7px -8px; /* 50px from the left edge, 1310 wide at 1356 */
+  box-shadow: rgb(17, 24, 39) 0 -4px 8px 0;
+  background: #fff;
+}
+.og-apd .crumbs-btn-header {
+  height: 39.2969px;
+  margin: 0;
+  padding: 0 5px 0 10px;
+  flex-wrap: nowrap;
+  background: #fff;
+}
+.og-apd .crumbs-col-1st { flex: 0 0 auto; width: auto; padding: 0; white-space: nowrap; }
+.og-apd .breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  height: 38.2969px;
+  margin: 0;
+  padding: 9px;
+  list-style: none;
+  background: #fff;
+  border-radius: 5.6px;
+}
+.og-apd .breadcrumb-item { display: list-item; font-size: 14px; }
+.og-apd .breadcrumb-item a { color: #4e73df; font-weight: 700; letter-spacing: 0.37px; }
+.og-apd .breadcrumb-item + .breadcrumb-item { padding-left: 8px; }
+.og-apd .breadcrumb-item + .breadcrumb-item::before {
+  display: inline-block;
+  padding-right: 12px;
+  color: #858796;
+  content: ' ➤';
+}
+.og-apd .breadcrumb-item.active { color: #5a5c69; cursor: default; }
+.og-apd .breadcrumb-item.active span { font-weight: 700; letter-spacing: 0.27px; }
+.og-apd .crumbs-btn-col-2nd {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 6px 0 0;
+}
+.og-apd .btn-group { position: relative; display: inline-flex; vertical-align: middle; }
+.og-apd .custom-btngrp { height: 23px; }
+.og-apd .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 23px;
+  min-width: 0;
+  margin: 0 8px 0 0;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  font: 600 14px/11.2px Nunito, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.og-apd .btn-outline-primary { color: #4e73df; border-color: #4e73df; }
+.og-apd .btn-outline-primary:hover { color: #fff; background: #4e73df; }
+.og-apd .btn-outline-secondary { color: #858796; border-color: #858796; margin-left: -1px; }
+.og-apd .btn-outline-secondary:hover { color: #fff; background: #858796; }
+.og-apd .btn-outline-danger { color: #e74a3b; border-color: #e74a3b; }
+.og-apd .btn-outline-danger:hover { color: #fff; background: #e74a3b; }
+.og-apd .btn i { font-size: 13px; line-height: 1; }
+.og-apd .dropdown { position: relative; }
+.og-apd .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  min-width: 160px;
+  margin: 2px 0 0;
+  padding: 8px 0;
+  color: #3a3b45;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 5.6px;
+  font-size: 13.6px;
+  text-align: left;
+}
+.og-apd .shadow-sm { box-shadow: 0 2px 4px rgba(58, 59, 69, 0.075); }
+.og-apd .dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 4px 24px;
+  border: 0;
+  background: transparent;
+  color: #3a3b45;
+  font: 400 13.6px/19.72px Nunito, sans-serif;
+  text-align: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.og-apd .dropdown-item:hover { color: #2e2f37; background: #eaecf4; }
+
+/* ---- card ---- */
+.og-apd .card.camping-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: 0; /* live: 40px under the fixed crumbs bar; the sticky bar already takes its 40px here */
+  background: #fff;
+  border: 0;
+}
+.og-apd .card-body { flex: 1 1 auto; display: block; padding: 0 48px 20px 20px; margin-left: 16px; }
+.og-apd .camping-card-body { display: block; }
+
+/* ---- section header + timeline ---- */
+.og-apd .form-panel { margin: 0; }
+.og-apd .form-panel-header {
+  position: relative;
+  left: 8px;
+  display: block;
+  height: 36.1875px;
+  margin: 0 0 15px;
+  padding: 8px 8px 8px 0;
+  color: var(--header-text-color);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19.2px;
+  border-bottom: 1px solid #e3e6f0; /* thin rule under each section title */
+}
+.og-apd .first-panel .form-panel-header { margin-top: 15px; }
+.og-apd .connect-header::before {
+  content: ' ';
+  position: absolute;
+  left: -28px;
+  top: 8px;
+  display: flex;
+  width: 20px;
+  height: 19px;
+  background: var(--crm-theme-color);
+  border: 1px solid #444;
+  border-radius: 50%;
+}
+/* the connecting line between two section circles */
+.og-apd .connect-border { position: relative; display: block; padding: 0 12px 0 24px; }
+.og-apd .connect-border::before,
+.og-apd .connect-border::after {
+  content: ' ';
+  position: absolute;
+  left: 1px;
+  display: block;
+  width: 2px;
+  border: 1px solid var(--crm-theme-color);
+}
+.og-apd .connect-border::before { top: -26px; height: calc(100% - 4px); }
+.og-apd .connect-border.no-tail::after { display: none; }
+.og-apd .connect-border::after { top: 5px; height: calc(100% + 5px); }
+
+/* ---- label / value cells ---- */
+.og-apd .label-col { position: relative; display: flex; padding: 0 0 0 11px; }
+.og-apd .col-form-label { display: block; margin: 0; padding: 7px 0; overflow: hidden; color: #111827; font-size: inherit; line-height: 21px; cursor: default; }
+.og-apd .col-form-label-sm { padding: 5px 0; font-size: 14px; line-height: 21px; }
+.og-apd .data-col { position: relative; display: flex; align-items: center; padding: 0 4px 0 8px; color: #000; }
+.og-apd .badge-smokewhite { background: var(--bg-smokewhite); }
+
+/* Approval Rule row: [field] is [value] in a 464px strip */
+.og-apd .approval-rule-detail-view { border: 1px solid transparent; }
+.og-apd .approval-rule-detail-view .row { margin: 0; }
+.og-apd .approval-rule-detail-view .label-col { padding-left: 11px; align-items: center; }
+
+/* Actions on Approval / Rejection */
+.og-apd .camp-temp-panel-col { padding: 0 12px 0 24px; }
+.og-apd .camp-temp-panel-col .row.data-col.h6 {
+  margin: 0 0 8px;
+  padding: 0 4px 0 8px;
+  height: 19.1875px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.2px;
+}
+.og-apd .camp-temp-panel-col .row.data-col.h6 strong { font-weight: 700; }
+.og-apd .text-success { color: #1cc88a !important; }
+.og-apd .text-danger { color: #e74a3b !important; }
+.og-apd .text-info { color: #36b9cc !important; }
+.og-apd .camp-temp-panel-col .col-md-4 > .row:not(.data-col) { margin: 0; }
+
+/* ---- Change Log / Delete modal (Bootstrap 4 look) ---- */
+.og-apd .apd-backdrop { position: fixed; inset: 0; z-index: 1040; background: rgba(0, 0, 0, 0.5); }
+.og-apd .apd-modal {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  z-index: 1050;
+  width: 500px;
+  max-width: calc(100vw - 20px);
+  transform: translateX(-50%);
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5.6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.og-apd .apd-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #e3e6f0; }
+.og-apd .apd-modal-header h5 { margin: 0; font-size: 17.5px; font-weight: 700; color: #5f5f5f; }
+.og-apd .apd-modal-close { border: 0; background: none; font-size: 24px; line-height: 1; color: #858796; cursor: pointer; }
+.og-apd .apd-modal-body { padding: 16px; }
+.og-apd .apd-modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid #e3e6f0; }
+.og-apd .apd-modal-footer .btn { margin: 0; height: 31px; font-size: 14px; }
+
+.og-apd .edit-approval { width: 43px; }
+
+/* Actions block sits at the very top, without a section heading */
+.og-apd .actions-top { padding-top: 15px; margin-bottom: 32px; }
+
+/* ---- horizontal flow: Approval Process -> Approval Rule -> Approver, key / value rows stacked per step ---- */
+.og-apd .flow-step { position: relative; padding-top: 20px; }
+.og-apd .flow-head {
+  position: relative;
+  height: 36.1875px;
+  margin: 8px 0 15px;
+  padding: 8px 8px 8px 8px;
+  border-bottom: 1px solid #e3e6f0;
+  color: var(--header-text-color);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19.2px;
+}
+/* step marker: circle at the start of the step ... */
+.og-apd .flow-step::before {
+  content: ' ';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 19px;
+  background: var(--crm-theme-color);
+  border: 1px solid #444;
+  border-radius: 50%;
+}
+/* ... and the horizontal line joining it to the next step's circle */
+.og-apd .flow-step:not(:last-child)::after {
+  content: ' ';
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  width: calc(100% - 20px);
+  height: 2px;
+  border: 1px solid var(--crm-theme-color);
+  border-width: 1px 0;
+}
+.og-apd .flow-rows .label-col { flex: 0 0 47%; max-width: 47%; padding-left: 11px; }
+.og-apd .flow-rows .data-col { flex: 0 0 53%; max-width: 53%; }
+.og-apd .flow-badge { background: var(--bg-smokewhite); max-width: max-content !important; height: 20.3px; align-self: center; }
+
+/* Three columns in both blocks: same width, equal 120px gaps, so the middle one is centred between the other two
+   and the third stays pushed to the right edge */
+.og-apd .camp-temp-panel-col > .row { column-gap: 120px; }
+.og-apd .camp-temp-panel-col > .row > .col-md-4 {
+  flex: 0 0 calc((100% - 240px) / 3);
+  max-width: calc((100% - 240px) / 3);
+}
+/* keep each line reaching the next step's circle across the gap */
+.og-apd .flow-step:not(:last-child)::after { width: calc(100% - 20px + 120px); }
+
+/* more room between each key and its value in the Actions and flow blocks */
+.og-apd .camp-temp-panel-col .col-md-4 > .row:not(.data-col) > .label-col { flex: 0 0 28%; max-width: 28%; }
+.og-apd .camp-temp-panel-col .col-md-4 > .row:not(.data-col) > .col-md-8.data-col { flex: 0 0 72%; max-width: 72%; }
+.og-apd .camp-temp-panel-col .col-md-8.data-col,
+.og-apd .camp-temp-panel-col .col-md-4.data-col:not(.h6) { padding-left: 60px; }
+.og-apd .flow-rows .data-col { padding-left: 52px; }
+/* the grey rule pill keeps its own padding and takes the gap as a margin instead */
+.og-apd .flow-rows .flow-badge { padding-left: 8px; margin-left: 52px; }
+/* flow rows keep their own column split and pill spacing (the Actions rules above must not apply to them) */
+.og-apd .camp-temp-panel-col .col-md-4 > .row.flow-rows.flow-rows > .label-col { flex: 0 0 47%; max-width: 47%; }
+.og-apd .camp-temp-panel-col .col-md-4 > .row.flow-rows.flow-rows > .data-col { flex: 0 0 53%; max-width: 53%; padding-left: 52px; }
+.og-apd .camp-temp-panel-col .col-md-4 > .row.flow-rows.flow-rows > .flow-badge { padding-left: 8px; margin-left: 52px; flex: 0 0 auto; max-width: max-content; }
+
+/* Approval Rule: key on the left, operator centred between key and value, value (pill) on the right */
+.og-apd .flow-rule { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 8px; min-height: 31px; padding-left: 11px; }
+.og-apd .flow-rule-key { color: #111827; line-height: 21px; }
+.og-apd .flow-rule-op { color: var(--crm-theme-color); font-weight: 600; text-align: center; white-space: nowrap; }
+.og-apd .flow-rule-val { color: #000; }
+.og-apd .flow-badge-pill { display: inline-block; padding: 0 8px; background: var(--bg-smokewhite); line-height: 20.3px; }
+/* operator centred in the space between the key's text and the value's text */
+.og-apd .flow-rule { display: flex; align-items: center; column-gap: 0; }
+.og-apd .flow-rule-key { flex: 0 0 auto; padding-right: 12px; }
+.og-apd .flow-rule-op { flex: 1 1 auto; text-align: center; }
+.og-apd .flow-rule-val { flex: 0 0 auto; padding-left: 12px; }
