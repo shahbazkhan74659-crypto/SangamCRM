@@ -1,24 +1,33 @@
-.app-footer {
+/* Measured against the live CRM (app.css: `footer`, `.footer-brand*`). Pinned to the bottom edge;
+   the 20px height is what the live list/dashboard heights (100vh - 70px etc.) assume. */
+footer {
   position: fixed;
-  bottom: 0;
   left: 0;
   right: 0;
-  height: 6px;
-  background: #fff;
+  bottom: 0;
   z-index: 1030;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #fff;
+  border-top: 1px solid #e3e6f0;
 }
 
-.app-footer-text {
-  font-size: 11px;
-  color: #444444;
-  padding-bottom: 4px;
-}
-
-.app-footer-link {
-  color: #3a5199;
+.footer-brand {
   font-weight: 700;
-  text-decoration: none;
+  padding: 2px 0;
+  margin: auto;
+  height: 20px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  text-decoration: none !important;
+}
+
+.footer-brand-label {
+  color: #444;
+}
+
+.footer-brand-name {
+  color: #3a5199;
+  text-decoration: none !important;
 }

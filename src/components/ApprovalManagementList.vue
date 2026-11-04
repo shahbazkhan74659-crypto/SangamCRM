@@ -331,18 +331,3 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
-
-<style>
-/* Same fixed content box the other pages use: below the 50px header, right of the 55px sidebar, above the 31px footer. */
-.og-listview-host {
-  position: fixed;
-  top: 50px;
-  left: 55px;
-  right: 0;
-  bottom: 39px; /* 31px footer + an 8px gap */
-  overflow: hidden;
-}
-#listview-app.og-listview-host .layout {
-  height: 100%;
-}
-</style>

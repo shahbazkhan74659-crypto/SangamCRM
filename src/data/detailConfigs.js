@@ -200,8 +200,13 @@ function buildGenericDetail(groupLabel, moduleName, row) {
 
 export function getDetailConfig(groupLabel, moduleName, recordId) {
   const listConfig = getModuleConfig(groupLabel, moduleName)
-  const row = listConfig.rows.find((r) => r.id === recordId)
-  if (!row) return null
+  let row = listConfig.rows.find((r) => r.id === recordId)
+  if (!row) {
+    // list rows beyond the sample set (…-37) reuse a sample record, picked by the number in the id
+    const n = Number(/-(\d+)$/.exec(String(recordId))?.[1])
+    if (Number.isNaN(n) || listConfig.rows.length === 0) return null
+    row = listConfig.rows[n % listConfig.rows.length]
+  }
   return listConfig.isLeads
     ? buildLeadDetail(groupLabel, moduleName, row)
     : buildGenericDetail(groupLabel, moduleName, row)

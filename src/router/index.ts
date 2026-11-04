@@ -5,7 +5,7 @@ import AdminPanel from '../components/AdminPanel.vue'
 import ScorecardConfig from '../components/ScorecardConfig.vue'
 import ScorecardForm from '../components/ScorecardForm.vue'
 import DashboardSettings from '../components/DashboardSettings.vue'
-import ModuleListPage from '../components/ModuleListPage.vue'
+import OgListPage from '../components/OgListPage.vue'
 import DetailPage from '../components/DetailPage.vue'
 import ApprovalManagementList from '../components/ApprovalManagementList.vue'
 import LiveCallDashboard from '../components/LiveCallDashboard.vue'
@@ -34,7 +34,7 @@ for (const module of SIDEBAR_MODULES) {
     routes.push(
       {
         path,
-        component: ModuleListPage,
+        component: OgListPage,
         props: { groupLabel: module.label, moduleName: item.name, modulePath: path, siblings },
       },
       {
