@@ -1,0 +1,57 @@
+/* Live relate popup (#relate-list), measured at 1366x633: modal-xl 1140 wide, margin 28px 113px, header 48px, body padding 16. */
+.relate-modal { position: fixed; inset: 0; z-index: 1050; overflow-y: auto; font-family: Nunito, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 14px; line-height: 20.3px; color: #111827; text-align: left; }
+.relate-modal *, .relate-modal *::before, .relate-modal *::after { box-sizing: border-box; }
+.modal-backdrop.fade.show { position: fixed; inset: 0; z-index: 1040; background: #000; opacity: 0.5; }
+.relate-dialog { position: relative; width: 1140px; max-width: calc(100% - 20px); height: calc(100vh - 56px); margin: 28px auto; display: flex; align-items: center; }
+.relate-dialog .modal-content { display: flex; flex-direction: column; width: 100%; max-height: 100%; background: #fff; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 4.8px; outline: 0; overflow: hidden; }
+.relate-dialog .modal-header { display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; padding: 10px 15px; box-shadow: rgb(95, 95, 95) 0 4px 4px -6px; font: 600 16px/23.2px Nunito, sans-serif; color: #5f5f5f; position: relative; z-index: 2; }
+.relate-dialog .modal-header-span { margin-right: auto; }
+.relate-dialog .popup-modal-create-btn-div .btn { display: inline-flex; align-items: center; height: 26.8px; padding: 6px 12px; border: 1px solid #4e73df; border-radius: 2px; color: #4e73df; font: 600 16px/12.8px Nunito, sans-serif; text-decoration: none; }
+.relate-dialog .popup-modal-create-btn-div .btn:hover { color: #fff; background: #4e73df; }
+.relate-dialog .close { width: 46.4px; height: 56px; margin: -16px -16px -16px 0; padding: 16px; border: 0; background: transparent; font: 700 24px/24px Nunito, sans-serif; color: #000; opacity: 0.5; cursor: pointer; }
+.relate-dialog .close:hover { opacity: 0.75; }
+.relate-dialog .modal-body { position: relative; flex: 1 1 auto; padding: 16px; overflow: hidden; display: block; }
+
+/* Filter slide tab */
+.relate-dialog .toggle-filter { position: absolute; left: 0; top: 193px; z-index: 5; width: 22px; height: 86px; padding: 15px 1px; border: 0; border-radius: 0 3.2px 3.2px 0; background: #3a5199; color: #fff; font: 11px/16.5px Nunito, sans-serif; box-shadow: rgb(210, 207, 207) 0 5px 8px 0; cursor: pointer; display: inline-block; }
+.relate-dialog .toggle-filter i { display: block; font-size: 12px; }
+.relate-dialog .toggle-filter span { display: block; writing-mode: vertical-rl; transform: rotate(180deg); margin: 4px auto 0; }
+.relate-wrap { display: flex; gap: 16px; padding-left: 16px; height: 100%; }
+.relate-filter-panel { flex: 0 0 240px; padding: 8px; border: 1px solid #e2e8f0; border-radius: 3px; background: #f5f5f5; align-self: flex-start; }
+.relate-filter-panel .rf-title { margin-bottom: 8px; font-weight: 700; color: #5f5f5f; }
+.relate-filter-panel .rf-input { display: block; width: 100%; height: 31px; margin-bottom: 8px; padding: 4px 8px; border: 1px solid #d1d3e2; border-radius: 3.2px; background: #fff; font: 14px/21px Nunito, sans-serif; }
+.relate-filter-panel .rf-btns { display: flex; gap: 8px; }
+.relate-filter-panel .btn { height: 26.8px; padding: 6px 12px; border: 1px solid; border-radius: 2px; background: transparent; font: 600 16px/12.8px Nunito, sans-serif; cursor: pointer; }
+.relate-filter-panel .btn-outline-primary { color: #4e73df; border-color: #4e73df; }
+.relate-filter-panel .btn-outline-danger { color: #e74a3b; border-color: #e74a3b; }
+.relate-table-col { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+
+/* DataTables */
+.relate-modal .dt-length { height: 34.8px; margin-bottom: 4px; color: #333; }
+.relate-modal .dt-length select { width: 63px; height: 26.8px; margin: 0 4px; padding: 4px 2px; border: 1px solid #d1d3e2; border-radius: 3.2px; background: #fff; font: 13px Nunito, sans-serif; color: #111; }
+.relate-modal .dt-scroll { flex: 1 1 auto; max-height: calc(100vh - 330px); min-height: 220px; overflow: auto; border-bottom: 1px solid #ddd; border-top: 1px solid #ddd; }
+.relate-modal .relate-table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 14px; }
+.relate-modal .relate-table thead th { position: sticky; background: #fff; z-index: 1; text-align: left; font-weight: 700; color: #111; border-bottom: 1px solid #ddd; white-space: nowrap; }
+.relate-modal .relate-table thead tr:first-child th { top: 0; padding: 4px 17px 4px 8px; cursor: pointer; background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' viewBox='0 0 9 14'%3E%3Cpath d='M4.5 0 9 5.5H0zM4.5 14 0 8.5h9z' fill='%23c4c7d2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 100% 50%; }
+.relate-modal .relate-table thead tr:first-child th.asc { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' viewBox='0 0 9 14'%3E%3Cpath d='M4.5 0 9 5.5H0z' fill='%23333'/%3E%3Cpath d='M4.5 14 0 8.5h9z' fill='%23c4c7d2'/%3E%3C/svg%3E"); }
+.relate-modal .relate-table thead tr:first-child th.desc { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' viewBox='0 0 9 14'%3E%3Cpath d='M4.5 0 9 5.5H0z' fill='%23c4c7d2'/%3E%3Cpath d='M4.5 14 0 8.5h9z' fill='%23333'/%3E%3C/svg%3E"); }
+.relate-modal .relate-table thead tr.filter-row th { top: 29px; padding: 4px 8px; cursor: default; }
+.relate-modal .col-filter { width: 100%; height: 27px; padding: 1px 2px; border: 1px solid #d1d3e2; border-radius: 3.2px; background: #fff; font: 14px/19.6px Nunito, sans-serif; color: #111; }
+.relate-modal .col-filter-select { appearance: none; padding-right: 20px; background: #fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E") no-repeat right 8px center / 8px 10px; }
+.relate-modal .relate-table tbody tr { height: 37.67px; border-bottom: 1px solid #e5e7eb; }
+.relate-modal .relate-table tbody tr:hover { background: #f8f9fc; }
+.relate-modal .relate-table td { padding: 8px; color: #111; white-space: nowrap; }
+.relate-modal .get-select-val { color: #4e73df; text-decoration: none; cursor: pointer; }
+.relate-modal .get-select-val:hover { text-decoration: underline; }
+.relate-modal .relate-select-btngrp { visibility: hidden; margin-left: 8px; }
+.relate-modal .relate-select-td:hover .relate-select-btngrp { visibility: visible; }
+.relate-modal .btn-eye { color: #858796; font-size: 12px; text-decoration: none; }
+.relate-modal .btn-eye:hover { color: #4e73df; }
+.relate-modal .dt-empty { text-align: center; color: #858796; padding: 24px; }
+.relate-modal .dt-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; color: #333; }
+.relate-modal .dt-info { padding-top: 5px; }
+.relate-modal .dt-paginate { padding-top: 3.5px; text-align: right; }
+.relate-modal .paginate_button { margin: 0 6px; color: #333; text-decoration: none; cursor: pointer; }
+.relate-modal .paginate_button.disabled { color: #9b9b9b; cursor: default; }
+.relate-modal .paginate_display_only { margin: 0 6px; }
+.relate-modal .total-entries { margin-left: 8px; }

@@ -1,0 +1,440 @@
+/* Approval Management create/edit wizard, measured against the live CRM at 1366x633
+   (header 50px, rail 55px, crumbs bar 50-88, stepper circles centred y=155, form inputs at x=301 / x=933, 397px wide).
+   Everything is scoped to .og-apw. Colours/fonts are the live bundle's (#3a5199 brand, #4e73df links, Nunito). */
+.og-apw {
+  --crm-theme-color: #3a5199;
+  position: fixed;
+  top: 49px;
+  left: 0;
+  right: 0;
+  bottom: 58px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 4px 20px 58px;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20.3px;
+  color: #111827;
+  text-align: left;
+}
+.og-apw *,
+.og-apw *::before,
+.og-apw *::after { box-sizing: border-box; }
+.og-apw a { text-decoration: none; }
+
+/* ---- crumbs bar ---- */
+.og-apw .row { display: flex; flex-wrap: wrap; margin: 0; }
+.og-apw .col { flex: 1 0 0; min-width: 0; position: relative; }
+.og-apw .sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  height: 39.2969px;
+  margin: 0 -8px 0.7px -8px;
+  box-shadow: rgb(17, 24, 39) 0 -4px 8px 0;
+  background: #fff;
+}
+.og-apw .crumbs-btn-header { height: 39.2969px; padding: 0 5px 0 10px; flex-wrap: nowrap; background: #fff; }
+.og-apw .crumbs-col-1st { flex: 0 0 auto; width: auto; padding: 0; white-space: nowrap; }
+.og-apw .breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  height: 38.2969px;
+  margin: 0;
+  padding: 9px;
+  list-style: none;
+  background: #fff;
+}
+.og-apw .breadcrumb-item { display: list-item; font-size: 14px; }
+.og-apw .breadcrumb-item a { color: #4e73df; font-weight: 700; letter-spacing: 0.37px; }
+.og-apw .breadcrumb-item + .breadcrumb-item { padding-left: 8px; }
+.og-apw .breadcrumb-item + .breadcrumb-item::before { display: inline-block; padding-right: 12px; color: #858796; content: ' ➤'; }
+.og-apw .breadcrumb-item.active { color: #5a5c69; cursor: default; }
+.og-apw .breadcrumb-item.active span { font-weight: 700; letter-spacing: 0.27px; }
+.og-apw .crumbs-btn-col-2nd { flex: 1 1 auto; display: flex; justify-content: flex-end; align-items: flex-start; padding: 8px 6px 0 0; }
+
+/* ---- buttons ---- */
+.og-apw .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 23px;
+  margin: 0 0 0 8px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  font: 600 14px/11.2px Nunito, sans-serif;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+.og-apw .btn-outline-primary { color: #4e73df; border-color: #4e73df; }
+.og-apw .btn-outline-primary:hover:not(:disabled) { color: #fff; background: #4e73df; }
+.og-apw .btn-outline-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+.og-apw .btn-outline-danger { color: #e74a3b; border-color: #e74a3b; }
+.og-apw .btn-outline-danger:hover { color: #fff; background: #e74a3b; }
+
+/* ---- stepper: 4 columns x 196.7px, centred in the content area; 36px circles, 6px connectors ---- */
+.og-apw .multi-steps {
+  display: flex;
+  width: 590px;
+  margin: 49px auto 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stepNum;
+}
+.og-apw .multi-steps > li {
+  position: relative;
+  flex: 1 1 0;
+  z-index: 1;
+  text-align: center;
+  color: #3a5199;
+}
+.og-apw .multi-steps > li::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 100%;
+  height: 6px;
+  background: #e1e1e1;
+  z-index: -1;
+  transition: background-color 0.5s ease-out;
+}
+.og-apw .multi-steps > li.is-done::after { background: #3a5199; }
+.og-apw .multi-steps > li:last-child::after { display: none; }
+.og-apw .step-num {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 4px;
+  border: 2px solid #3a5199;
+  border-radius: 50%;
+  background: #3a5199;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 32px;
+  text-align: center;
+}
+.og-apw .multi-steps > li.is-active .step-num {
+  background: #fff;
+  color: #3a5199;
+  animation: apw-pulse 2s infinite;
+}
+.og-apw .multi-steps > li.is-active ~ li { color: grey; }
+.og-apw .multi-steps > li.is-active ~ li .step-num { background: #e1e1e1; border-color: #e1e1e1; color: grey; }
+.og-apw .step-label { display: block; font-size: 13px; line-height: 18px; }
+@keyframes apw-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(58, 81, 153, 0.25); }
+  70% { box-shadow: 0 0 0 16px rgba(58, 81, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(58, 81, 153, 0); }
+}
+
+/* ---- form ---- */
+.og-apw .wizard-form { padding: 0 32px 0 31px; margin-top: 32px; }
+.og-apw .form-grid {
+  display: grid;
+  grid-template-columns: 189px 397px 189px 397px;
+  column-gap: 23px;
+  row-gap: 17px;
+  align-items: start;
+}
+.og-apw .lbl { margin: 0; padding-top: 5px; font-size: 14px; font-weight: 400; color: #111827; }
+.og-apw .fld { min-width: 0; }
+.og-apw .fld.span-3 { grid-column: 2 / 5; }
+.og-apw .form-control {
+  display: block;
+  width: 100%;
+  height: 31px;
+  padding: 4px 8px;
+  border: 1px solid #d1d3e2;
+  border-radius: 3.2px;
+  background: #fff;
+  color: #3a3b45;
+  font: 400 14px/20px Nunito, sans-serif;
+  outline: none;
+}
+.og-apw textarea.form-control { height: 80px; resize: vertical; }
+.og-apw .form-control:focus { border-color: #4e73df; box-shadow: 0 0 0 2px rgba(78, 115, 223, 0.15); }
+.og-apw .form-control:disabled { background: #eaecf4; cursor: not-allowed; }
+.og-apw .required-field { border-left: 3px solid #e74a3b; }
+.og-apw .valid-field { border-left: 3px solid #1cc88a; }
+.og-apw .custom-select {
+  appearance: none;
+  padding-right: 28px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M4 0 7.5 4.5h-7zM4 12 .5 7.5h7z' fill='%23111827'/%3E%3C/svg%3E") no-repeat right 10px center;
+}
+.og-apw .invalid-feedback { min-height: 0; margin-top: 4px; font-size: 11.2px; color: #e74a3b; }
+.og-apw .invalid-feedback:empty { display: none; }
+
+/* step 2: measured on the live page (section x=90..1330, rows 25% columns with 12px padding) */
+.og-apw .approval-process-step-two { margin: 28px 0 0 1px; }
+.og-apw .approval-process-step-two .row { display: flex; flex-wrap: wrap; margin: 0; }
+.og-apw .mx-0 { margin-left: 0; margin-right: 0; }
+.og-apw .mb-2 { margin-bottom: 8px; }
+.og-apw .mt-1 { margin-top: 4px; }
+.og-apw .mt-2 { margin-top: 8px; }
+.og-apw .py-0 { padding-top: 0; padding-bottom: 0; }
+.og-apw .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.og-apw .px-1 { padding-left: 4px; padding-right: 4px; }
+.og-apw .pl-3 { padding-left: 16px; }
+.og-apw .d-flex { display: flex; }
+.og-apw .d-none { display: none !important; }
+.og-apw .text-center { text-align: center; }
+.og-apw .text-secondary { color: #858796; }
+.og-apw .center-flex { display: flex; align-items: center; justify-content: center; }
+.og-apw .col-md-3, .og-apw .col-md-7, .og-apw .col-md-9, .og-apw .col-md-1, .og-apw .col-12 { position: relative; padding: 0 12px; min-width: 0; }
+.og-apw .col-md-1 { flex: 0 0 8.33333%; max-width: 8.33333%; }
+.og-apw .col-md-3 { flex: 0 0 25%; max-width: 25%; }
+.og-apw .col-md-7 { flex: 0 0 58.3333%; max-width: 58.3333%; }
+.og-apw .col-md-9 { flex: 0 0 75%; max-width: 75%; }
+.og-apw .col-12 { flex: 0 0 100%; max-width: 100%; }
+.og-apw .col-md-3.py-1 { padding-top: 4px; padding-bottom: 4px; }
+.og-apw .col-md-3 > .row { margin: 0 -12px; }
+.og-apw .other-header { align-items: center; }
+.og-apw .other-header .fa-info-circle { font-size: 14px; cursor: pointer; }
+.og-apw .multi-listgroup {
+  padding: 0 8px 8px;
+  background: #f5f5f5;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+}
+.og-apw .approval-add-more-rule { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.og-apw .list-group-item {
+  position: relative;
+  display: block;
+  margin-top: 8px;
+  padding: 4px;
+  border: 0;
+  border-radius: 5.6px;
+  background: #fff;
+  box-shadow: rgba(2, 8, 3, 0.2) 0 1px 2px, inset rgba(255, 255, 255, 0) 0 0 0;
+}
+.og-apw .dd-list { align-items: flex-start; }
+.og-apw .field-value, .og-apw .field-value-2 { width: 100%; }
+.og-apw .approval-value .form-control { height: 31px; }
+
+/* Repeat Approval switch: 2.9rem x 1.2rem track, navy when on (custom-switch-rollup-sum) */
+.og-apw .custom-switch { display: block; padding: 4px; }
+.og-apw .custom-control { position: relative; display: block; min-height: 24px; padding-left: 24px; text-align: center; }
+.og-apw .custom-control-input { position: absolute; left: 0; z-index: -1; width: 16px; height: 20px; opacity: 0; }
+.og-apw .custom-control-label { position: relative; display: inline-block; margin: 0; vertical-align: top; cursor: pointer; }
+.og-apw .custom-control-label::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -2.25rem;
+  display: block;
+  width: 2.9rem;
+  height: 1.2rem;
+  border: 1px solid #adb5bd;
+  border-radius: 1.5rem;
+  background: #fff;
+  pointer-events: all;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+.og-apw .custom-control-label::after {
+  content: '';
+  position: absolute;
+  top: calc(4px + 0.6rem - 6px); /* track top + half track height - half thumb: vertically centred */
+  left: calc(-2.1rem + 2px);
+  display: block;
+  width: calc(1rem - 4px);
+  height: calc(1rem - 4px);
+  border-radius: 0.5rem;
+  background: #b7b9cc;
+  transition: transform 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+.og-apw .custom-control-input:checked ~ .custom-control-label::before { background: #3a5199; border-color: #3a5199; }
+.og-apw .custom-control-input:checked ~ .custom-control-label::after { left: calc(-1.25rem + 2px); background: #fff; transform: translateX(0.75rem); }
+.og-apw .custom-control-input:focus ~ .custom-control-label::before { box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25); }
+
+/* delete + Add Rules */
+.og-apw .icon-btngrp .btn { display: flex; align-items: center; margin: 0; padding: 4px 8px; border: 0; border-radius: 2px; color: #858796; }
+.og-apw .icon-btngrp .btn i { font-size: small; color: inherit; }
+.og-apw .icon-btngrp .btn:hover { background: #f5f5f5; }
+.og-apw .icon-btngrp .btn:hover i { color: #e74a3b; }
+.og-apw .custom-btngrp { display: inline-flex; position: relative; }
+.og-apw .btn-outline-secondary { color: #858796; border-color: #858796; }
+.og-apw .btn-outline-secondary:hover { color: #fff; background: #858796; }
+.og-apw #add-approval-rules { height: 26.8px; margin: 0 8px 0 0; padding: 6px 12px; font: 600 16px/12.8px Nunito, sans-serif; }
+
+/* step 3 */
+.og-apw .approver-row { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.og-apw .approver-row .form-control { width: 397px; }
+.og-apw .approver-row .recepient-type { width: 160px; }
+
+/* step 4 */
+.og-apw .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; margin-top: -22px; }
+.og-apw .action-col .lbl { display: block; margin-top: 12px; padding-top: 0; }
+.og-apw .action-title { font-size: 16px; font-weight: 700; }
+.og-apw .text-success { color: #1cc88a; }
+.og-apw .text-danger { color: #e74a3b; }
+.og-apw .text-info { color: #36b9cc; }
+
+/* nav buttons: right-aligned, 60 x 25 at x=1274, 30px under the last row */
+/* Subfooter for Back / Next (Save on step 4): a slim fixed bar right above the 22px page footer, just tall enough for the 25px buttons
+   plus a small gap; the scroll area ends above it so form content never slides under the buttons. */
+.og-apw .wizard-nav { position: fixed; left: 55px; right: 0; bottom: 22px; z-index: 1002; display: flex; align-items: center; justify-content: flex-end; height: 36px; margin: 0; padding: 0 32px 0 0; background: #fff; border-top: 1px solid #e2e8f0; box-shadow: 0 -2px 6px rgba(17, 24, 39, 0.06); }
+.og-apw .wizard-form { padding-bottom: 20px; }
+.og-apw .wizard-nav .btn { height: 25px; min-width: 60px; margin-left: 7px; padding: 4px 12px; }
+
+.og-apw .apw-toast {
+  position: fixed;
+  top: 64px;
+  right: 20px;
+  z-index: 2000;
+  padding: 10px 18px;
+  border-radius: 4px;
+  background: #e74a3b;
+  color: #fff;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* focus keeps the required strip green (not the blue focus ring colour) */
+.og-apw .form-control.required-field:focus,
+.og-apw .form-control.valid-field:focus { border-left-color: #1cc88a; }
+
+/* value-cell input groups (live .input-group-sm: input + search-plus + trash buttons, 31px tall) */
+.og-apw .input-group { display: flex; width: 100%; }
+.og-apw .input-group > .form-control { flex: 1 1 auto; width: 1%; min-width: 0; }
+.og-apw .input-group-append { display: flex; margin-left: -1px; }
+.og-apw .input-group > .form-control:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.og-apw .input-group-append .btn { display: flex; align-items: center; justify-content: center; height: 31px; min-width: 32px; margin: 0; padding: 4px 8px; border: 1px solid #d1d3e2; border-radius: 0; background: #f8f9fc; color: #5f5f5f; font-size: 14px; cursor: pointer; }
+.og-apw .input-group-append .btn + .btn { margin-left: -1px; }
+.og-apw .input-group-append .btn:last-child { border-radius: 0 3.2px 3.2px 0; }
+.og-apw .input-group-append .btn:hover { color: #4e73df; }
+.og-apw .input-group-append .relate-field-trash-button:hover { color: #e74a3b; }
+.og-apw .input-group-append .input-icon { cursor: default; }
+.og-apw .input-group-append .input-icon:hover { color: #5f5f5f; }
+.og-apw .field-value[type='number']::-webkit-outer-spin-button,
+.og-apw .field-value[type='number']::-webkit-inner-spin-button { margin: 0; }
+
+/* ---- step 3 (Who Should Approve): measured on the live page; row starts at x=78 so 12px column padding lands content on x=90 ---- */
+.og-apw .approval-process-step-three { display: flex; flex-wrap: wrap; width: 1254px; max-width: none; margin: -16px 0 0 -11px; }
+.og-apw .approval-process-step-three[style*='display: none'] { display: none; }
+.og-apw .approval-process-step-three .row { display: flex; flex-wrap: wrap; margin: 0 -12px; }
+.og-apw .approval-process-step-three .row.mx-0 { margin-left: 0; margin-right: 0; }
+.og-apw .approval-process-step-three .row.form-panel { margin: 0; }
+.og-apw .approval-process-step-three .row.mt-3 { margin-top: 16px; }
+.og-apw .approval-process-step-three .row.mt-2 { margin-top: 8px; }
+.og-apw .mt-3 { margin-top: 16px; }
+.og-apw .p-0 { padding: 0 !important; }
+.og-apw .col-md-12, .og-apw .col-md-8, .og-apw .col-md-6, .og-apw .col-md-5, .og-apw .col-md-4, .og-apw .col-md-2 { position: relative; min-width: 0; padding: 0 12px; }
+.og-apw .col-md-12 { flex: 0 0 100%; max-width: 100%; }
+.og-apw .col-md-8 { flex: 0 0 66.6667%; max-width: 66.6667%; }
+.og-apw .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+.og-apw .col-md-5 { flex: 0 0 41.6667%; max-width: 41.6667%; }
+.og-apw .col-md-4 { flex: 0 0 33.3333%; max-width: 33.3333%; }
+.og-apw .col-md-2 { flex: 0 0 16.6667%; max-width: 16.6667%; }
+.og-apw .col-md-8 > .row.mt-2 .col-12 { padding: 0 12px; }
+.og-apw .note-msg { font: 700 14px/20.3px Nunito, sans-serif; color: #3a5199; text-align: left; }
+.og-apw .note-msg.p-0 { padding: 0 !important; }
+.og-apw .approval-process-step-three .list-group-item { margin-top: 8px; }
+.og-apw .approval-process-step-three .center-flex { display: flex; align-items: center; justify-content: center; }
+.og-apw .label-col { display: flex; padding: 0 0 0 11px; }
+.og-apw .col-form-label { display: block; margin: 0; padding: 5px 0; font: 400 14px/21px Nunito, sans-serif; color: #111827; }
+.og-apw .form-panel .form-panel-header { margin: 15px 0; padding: 8px 8px 8px 0; border-bottom: 1px solid #e2e8f0; font: 700 14px/20.3px Nunito, sans-serif; color: #5f5f5f; }
+.og-apw .approval-process-step-three .textDropdownField { width: 100%; }
+.og-apw .approval-process-step-three .input-group { width: 100%; }
+.og-apw .approval-process-step-three .input-group > .form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.og-apw .approval-process-step-three .input-group-append .btn { min-width: 32px; }
+.og-apw .approval-process-step-three .input-group-append .relate-default-trash-button { min-width: 30.25px; margin-left: -1px; }
+.og-apw .select-template { align-items: stretch; flex-wrap: nowrap; }
+.og-apw .select-template .custom-search-dropdown-wrapper { flex: 1 1 auto; min-width: 0; width: auto; }
+.og-apw .select-template .custom-search-display { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.og-apw .select-template .custom-search-display.hover-none { background: #eee; opacity: 1; }
+.og-apw .select-template .input-group-append .btn.p-0 { display: flex; align-items: center; justify-content: center; width: 29px; min-width: 29px; height: 31px; margin: 0; padding: 0 !important; border: 1px solid #d1d3e2; border-radius: 0 3.2px 3.2px 0; background: #f8f9fc; color: #5f5f5f; }
+.og-apw .create-template-btn { display: block; padding: 1px 6px; border: 0; background: #f8f9fc; color: #5f5f5f; cursor: pointer; font-size: 14px; }
+.og-apw .create-template-btn:hover { color: #4e73df; }
+.og-apw .template-validate-msg { margin-top: 4px; }
+.og-apw .text-danger { color: #e74a3b; font-size: 14px; }
+
+/* ---- step 4 (Actions / Alerts): three sections, each Alert On / Template (left) + Update Fields card (right) ---- */
+.og-apw .approval-process-step-four { display: block; width: 1254px; margin: 0 0 0 -11px; }
+.og-apw .approval-process-step-four .row { display: flex; flex-wrap: wrap; margin: 0 -12px; }
+.og-apw .approval-process-step-four .row.mx-0 { margin-left: 0; margin-right: 0; }
+.og-apw .approval-process-step-four .row.form-panel { margin: 0; }
+.og-apw .approval-process-step-four .row.mt-3 { margin-top: 16px; }
+.og-apw .col-md-12.px-0 { padding-left: 0; padding-right: 0; }
+.og-apw .pb-2 { padding-bottom: 8px; }
+.og-apw .pt-2 { padding-top: 8px; }
+.og-apw .pl-0 { padding-left: 0 !important; }
+.og-apw .pr-0 { padding-right: 0 !important; }
+.og-apw .px-0 { padding-left: 0 !important; padding-right: 0 !important; }
+.og-apw .col-md-12.d-flex { display: flex; }
+.og-apw .form-panel .form-panel-header.mt-0 { margin-top: 0; margin-bottom: 15px; }
+.og-apw .approval-process-step-four .alert-template { padding-right: 12px; }
+.og-apw .approval-process-step-four .append-element { display: block; }
+.og-apw .approval-process-step-four .multi-listgroup.update-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  margin: 0 0 8px;
+  padding: 8px 0 8px 8px;
+  background: #f5f5f5;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+}
+.og-apw .approval-process-step-four .multi-listgroup.update-row + .update-row { margin-top: 0; }
+.og-apw .approval-process-step-four .update-row .col-md-5 { flex: 0 0 41.6667%; max-width: 41.6667%; padding: 0 12px 0 0; }
+.og-apw .approval-process-step-four .update-row .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+.og-apw .approval-process-step-four .update-row .col-md-1 { flex: 0 0 8.33333%; max-width: 8.33333%; padding: 0 12px; }
+.og-apw .remove-approval-update { padding: 6px 12px; border: 1px solid transparent; border-radius: 2px; background: transparent; color: #5f5f5f; font: 600 16px/12.8px Nunito, sans-serif; cursor: pointer; }
+.og-apw .remove-approval-update:disabled { opacity: 0.45; cursor: not-allowed; }
+.og-apw .remove-approval-update:not(:disabled):hover { color: #e74a3b; background: #f5f5f5; }
+.og-apw .approval-process-step-four .multi-listgroup + .btn-group { margin-top: 0; }
+.og-apw .approval-process-step-four .append-element + .btn-group { margin-top: 8px; }
+.og-apw .approval-add-btn { height: 26.8px; margin: 0 8px 0 0; padding: 6px 12px; font: 600 16px/12.8px Nunito, sans-serif; }
+.og-apw .apw-toast--warning { background: #f6c23e; color: #fff; }
+.og-apw .approval-process-step-four .input-group { width: 100%; }
+.og-apw .approval-process-step-four .textDropdownField { width: 100%; }
+
+/* Add Rules (now in step 1): no grey outer container around the rule cards */
+.og-apw .approval-process-step-two .multi-listgroup { padding: 0; background: transparent; border: 0; border-radius: 0; }
+.og-apw .approval-process-step-two .row.mt-2 { margin-top: 16px; }
+
+/* disabled dropdowns look like the step 3/4 Select Template field: solid #eee fill, full-strength text, no required strip */
+.og-apw .custom-search-display.hover-none { background: #eee; opacity: 1; }
+
+/* progress: thin strip attached to the outside of the subheader's bottom edge (top: 100% = just below the bar) */
+.og-apw .sticky { overflow: visible; }
+.og-apw .wizard-progress { position: absolute; left: 0; right: 0; top: 100%; height: 3px; background: transparent; pointer-events: none; }
+.og-apw .wizard-progress-bar { height: 100%; background: #3a5199; transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+/* Who Should Approve: no grey outer container around the approver cards (same as Add Rules) */
+.og-apw .approval-process-step-three .multi-listgroup { padding: 0; background: transparent; border: 0; border-radius: 0; }
+
+/* approver card hugs its fields: no empty stretch past the User / Reports To field (delete column only exists with 2+ approvers) */
+.og-apw .approval-process-step-three .approver-add-ul { display: block; }
+.og-apw .approval-process-step-three .approver-clone-li { width: fit-content; max-width: 100%; }
+.og-apw .approval-process-step-three .approver-clone-li .dd-list { flex-wrap: nowrap; }
+.og-apw .approval-process-step-three .approver-clone-li .col-md-5 { flex: 0 0 327px; max-width: 327px; }
+.og-apw .approval-process-step-three .approver-clone-li .col-md-6 { flex: 0 0 393px; max-width: 393px; }
+.og-apw .approval-process-step-three .approver-clone-li .col-md-1 { flex: 0 0 65px; max-width: 65px; }
+/* approver list: drop the browser's default 40px <ul> indent so the card lines up with the note and the Add button */
+.og-apw .approval-process-step-three .approver-add-ul { margin: 0; padding: 0; list-style: none; }
+
+/* Alternate User: sits to the right of the approver card, heading above the field */
+.og-apw .approval-process-step-three .alternate-user-col { padding-top: 8px; }
+.og-apw .approval-process-step-three .alternate-user-col .col-form-label { padding: 0 0 4px; }
+/* push the approver card down by the "Alternate User" heading height so the User / Reports To fields and the Alternate User field share one row */
+.og-apw .approval-process-step-three .approver-add-ul { margin-top: 21px; }
+
+/* Row 1: the approver note and the "Alternate User" heading share a line; Row 2: the approver card and the Alternate User field share a line */
+.og-apw .approval-process-step-three .approver-note { height: 29px; padding: 0; line-height: 21px; }
+.og-apw .approval-process-step-three .approver-note span { line-height: 21px; }
+.og-apw .approval-process-step-three .approver-add-ul { margin-top: 0; }
+.og-apw .approval-process-step-three .approver-clone-li { margin-top: 0; }
+.og-apw .approval-process-step-three .alternate-user-col { padding-top: 0; }
+.og-apw .approval-process-step-three .alternate-user-col .col-form-label { height: 29px; padding: 0; font-size: 14px; line-height: 21px; }
+.og-apw .approval-process-step-three .alternate-user-col .textDropdownField { margin-top: 4px; }
+
+/* extra, fixed gap above Approval Method / Set Order (independent of how many approver cards are above) */
+.og-apw .approval-process-step-three .approvar-sequnce,
+.og-apw .approval-process-step-three .approval-everyone-method-order { margin-top: 20px; }

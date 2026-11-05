@@ -84,3 +84,75 @@ export function getApprovalDetail(id) {
   const [field, operator, value] = RULES[id] || ['Status', 'Is', 'Assigned']
   return { id, name: row.name, module: MODULE_LABELS[row.module] || row.module, status: row.status, rule: { field, operator, value }, ...(APPROVAL_DETAILS[id] || EMPTY_DETAIL) }
 }
+
+// ---- Create / Edit wizard (/admin/approval-managements/create, /:id/edit) ----
+export const APPROVAL_OPERATORS = [
+  'Is', 'Is Not', 'Is Empty', 'Is Not Empty', 'Is One Of', 'Is Not One Of', 'Contains', 'Less Than', 'Less Or Equal',
+  'Greater Than', 'Greater Or Equal', 'Between', 'Not Between', 'Begins With', 'Not Begins With', 'Ends With', 'Not Ends With',
+]
+export const APPROVAL_NO_VALUE_OPERATORS = ['Is Empty', 'Is Not Empty']
+export const APPROVAL_DEFAULT_FIELDS = ['Status', 'Name', 'Assigned To', 'Created By', 'Created Date', 'Priority', 'Description']
+export const APPROVAL_MODULE_FIELDS = {
+  Opportunity: ['Expected Amount', 'Stage', 'Probability', 'Close Date', 'Status', 'Assigned To'],
+  Quotation: ['Quote Stage', 'Grand Total', 'Valid Until', 'Status', 'Assigned To'],
+  // Enquiry: the 70 fields the live CRM offers in Add Rules > field dropdown (captured, in the live order).
+  Enquiry: ['Ghtest Test Hours', 'Callcampaign', 'Lead Source', 'Lead_Type_List', 'Account Relationship', 'Ticket', 'Total Lead Cost', 'Financial Year Test Max Count', 'Restric Record Max Count', 'Tour Schedule', 'Auto Number Max Count', 'Created Records Hours', 'Resolution Sla Met', 'Last Communicated By', 'State List', 'Custom Select', 'Product', 'Lead Number', 'Lead Cost', 'Untouched Field Days', 'Testing 4', 'Paid Amount', 'Decimal Field', 'Contact Name', 'Event Management Name', 'How Old Is This Hours', 'Number Test', 'Bug', 'How Old Days', 'Decimal Test', 'Product Category', 'Response Sla Met', 'Industry', 'Event Id', 'Sub Source', 'Currency Field', 'Followup Type', 'WA Verification', 'Testing 5', 'City Name', 'Select Test Field', 'Tat In Process', 'Final T Max Count', 'Opportunity Name', 'Test2 Hours Decimal', 'Task Type', 'City List', 'Vendor Test', 'L_Number', 'Salutation', 'Source Of Lead', 'Lost Reason', 'Custom Relate Field', 'Restrict Record Max Count', 'Campaign Name', 'Pricebook', 'Created Date Hour Hours', 'Untouched Since Days', 'Test Untouch Field Days', 'Untoched_ Since Days', 'Issue Progress', 'Hierarchy', 'Percentage Field', 'Number Field', 'Opportunity', 'Status', 'Finacial Test Max Count', 'Assigned To', 'Finance Apr Max Count'],
+  'Leave Application': ['Leave Type', 'Status', 'From Date', 'To Date', 'Assigned To'],
+  Ticket: ['Priority', 'Status', 'Lost Reason', 'Category', 'Assigned To'],
+  Contract: ['Priority', 'Status', 'Contract Value', 'End Date', 'Assigned To'],
+  'Travel Expense': ['Claim Amount', 'Status', 'Travel Date', 'Assigned To'],
+  'Price Book': ['Price', 'Status', 'Valid From', 'Assigned To'],
+  Company: ['Company Type', 'Industry', 'Status', 'Assigned To'],
+  Bug: ['Status', 'Severity', 'Priority', 'Assigned To'],
+}
+export const APPROVAL_USERS = [
+  'Hardik Patel', 'Ashwini Damre', 'Shahbaz Khan', 'Rehmat Admin', 'Mayuri Raut- Admin', 'Harshit Joshi', 'Sayli Kawathankar',
+  'Siddhi Thakura', 'Tabassum Ansari', 'Ritesh R', 'A K', 'System Administrator',
+]
+export const APPROVAL_TEMPLATES = ['All in one template for 11', 'Approval Request', 'Approval Granted', 'Approval Rejected', 'Request Cancelled']
+
+const dash = (v) => (v === '-' ? '' : v)
+
+// Wizard form state for a record. Only the "Lead approval" record has captured approver / action details;
+// the rest start from empty approver and action sections.
+export function getApprovalFormData(id) {
+  const row = APPROVAL_ROWS.find((r) => r.id === id)
+  if (!row) return null
+  const detail = APPROVAL_DETAILS[id] || EMPTY_DETAIL
+  const [field, operator, value] = RULES[id] || ['Status', 'Is', 'Assigned']
+  const between = operator === 'Between' || operator === 'Not Between'
+  const [v1, v2] = between ? value.split(' - ') : [value, '']
+  const act = (a) => ({ alertOn: dash(a.alertOn).toLowerCase() === 'email' ? 'email' : '', template: dash(a.template), updates: [{ field: '', value: '', valueId: '' }] })
+  return {
+    name: row.name,
+    module: row.module,
+    description: detail.description,
+    status: row.status,
+    rules: [{ field, operator, value: v1, value2: v2 || '', repeat: false }],
+    approver: {
+      alertOn: dash(detail.approver.alertOn),
+      template: dash(detail.approver.template),
+      method: dash(detail.approver.method),
+      order: dash(detail.approver.order),
+      approvers: [{ type: 'user', user: dash(detail.approver.user), userId: dash(detail.approver.user) ? 'us-x' : '', level: '' }],
+      alternateUser: dash(detail.approver.alternateUser),
+      alternateUserId: dash(detail.approver.alternateUser) ? 'us-y' : '',
+    },
+    actions: { approve: act(detail.actions.approve), reject: act(detail.actions.reject), cancel: act(detail.actions.cancel) },
+  }
+}
+
+// Options of the live wizard's "Select Module" dropdown (#module_name), captured from the CRM: value -> label.
+export const APPROVAL_WIZARD_MODULES = [
+  { value: '', label: 'Select Modules' },
+  { value: 'Lead', label: 'Enquiry' },
+  { value: 'LeaveApplication', label: 'Leave Application' },
+  { value: 'Opportunity', label: 'Opportunity' },
+  { value: 'Quotation', label: 'Quotation' },
+  { value: 'QuotationLineItem', label: 'Quotation Line Item' },
+  { value: 'Ticket', label: 'Ticket' },
+]
+export const APPROVAL_STATUS_OPTIONS = [
+  { value: 'Active', label: 'Active' },
+  { value: 'Inactive', label: 'Inactive' },
+]

@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
                   <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 1.429em">filter_alt</span>
                   <span class="p-button-label" data-p="small">Advance Search</span>
                 </button>
-                <a class="p-button p-component p-button-primary p-button-sm create-btn" data-p="small" aria-label="Create" data-p-severity="primary" href="#" @click.prevent>
+                <a class="p-button p-component p-button-primary p-button-sm create-btn" data-p="small" aria-label="Create" data-p-severity="primary" href="#" @click.prevent="router.push('/admin/approval-managements/create')">
                   <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 1.429em">add</span>
                   <span class="p-button-label" data-p="small">Create</span>
                 </a>

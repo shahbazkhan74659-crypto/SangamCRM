@@ -75,7 +75,7 @@ const confirmDelete = () => {
           </div>
           <div class="col crumbs-btn-col-2nd">
             <div class="btn-group custom-btngrp" role="group">
-              <a class="btn btn-outline-primary edit-approval" href="#" @click.prevent>Edit</a>
+              <RouterLink class="btn btn-outline-primary edit-approval" :to="`/admin/approval-managements/${route.params.recordId}/edit`">Edit</RouterLink>
               <div ref="menuRef" class="dropdown btn-group" role="group">
                 <button
                   type="button"
