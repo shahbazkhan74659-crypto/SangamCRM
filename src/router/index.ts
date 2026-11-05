@@ -1,5 +1,9 @@
+import { defineComponent, h, onBeforeUnmount, onMounted, ref } from 'vue'
+import type { Component } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
+import PageSkeleton from '../components/PageSkeleton.vue'
+import AdminPanelSkeleton from '../components/AdminPanelSkeleton.vue'
 import Dashboard from '../components/Dashboard.vue'
 import AdminPanel from '../components/AdminPanel.vue'
 import ScorecardConfig from '../components/ScorecardConfig.vue'
@@ -14,13 +18,33 @@ import LiveCallDashboard from '../components/LiveCallDashboard.vue'
 import { SIDEBAR_MODULES } from '../data/sidebarModules'
 import { getModulePath } from '../data/moduleListConfigs'
 
+// Pages that had no loading state of their own get one here: the skeleton shows for `ms` after every navigation (App.vue keys the
+// RouterView by path, so the wrapper remounts each time), then the real page renders with the same route props.
+function withSkeleton(Real: Component, skeleton: Component, skeletonProps: Record<string, unknown> = {}, ms = 700): Component {
+  return defineComponent({
+    name: 'WithSkeleton',
+    inheritAttrs: false,
+    setup(_, { attrs }) {
+      const ready = ref(false)
+      let timer: ReturnType<typeof setTimeout>
+      onMounted(() => (timer = setTimeout(() => (ready.value = true), ms)))
+      onBeforeUnmount(() => clearTimeout(timer))
+      return () => (ready.value ? h(Real, attrs) : h(skeleton, skeletonProps))
+    },
+  })
+}
+const AdminPanelPage = withSkeleton(AdminPanel, AdminPanelSkeleton)
+const ApprovalDetailPage = withSkeleton(ApprovalManagementDetail, PageSkeleton, { variant: 'approval' })
+const ApprovalWizardPage = withSkeleton(ApprovalManagementWizard, PageSkeleton, { variant: 'wizard' })
+const RecordDetailPage = withSkeleton(DetailPage, PageSkeleton, { variant: 'detail' })
+
 const routes: RouteRecordRaw[] = [
   { path: '/', component: Dashboard },
-  { path: '/admin/panel', component: AdminPanel },
+  { path: '/admin/panel', component: AdminPanelPage },
   { path: '/admin/approval-managements', component: ApprovalManagementList },
-  { path: '/admin/approval-managements/create', component: ApprovalManagementWizard },
-  { path: '/admin/approval-managements/:recordId/edit', component: ApprovalManagementWizard },
-  { path: '/admin/approval-managements/:recordId', component: ApprovalManagementDetail },
+  { path: '/admin/approval-managements/create', component: ApprovalWizardPage },
+  { path: '/admin/approval-managements/:recordId/edit', component: ApprovalWizardPage },
+  { path: '/admin/approval-managements/:recordId', component: ApprovalDetailPage },
   { path: '/admin/scorecard', component: ScorecardConfig },
   { path: '/admin/scorecard/create', component: ScorecardForm },
   { path: '/admin/scorecard/:id/edit', component: ScorecardForm },
@@ -44,7 +68,7 @@ for (const module of SIDEBAR_MODULES) {
       },
       {
         path: `${path}/:recordId`,
-        component: DetailPage,
+        component: RecordDetailPage,
         props: { groupLabel: module.label, moduleName: item.name, moduleColor: module.color },
       },
     )

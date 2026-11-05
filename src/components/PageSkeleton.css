@@ -1,0 +1,77 @@
+/* Loading placeholders for the record detail, Approval Management detail and create/edit wizard pages.
+   Sits in the content area (below the 50px header, right of the 55px rail, above the footer), like the other page skeletons. */
+.pg-skel {
+  position: fixed;
+  top: 50px;
+  left: 55px;
+  right: 0;
+  bottom: 22px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  font-family: Nunito, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+.pg-skel *, .pg-skel *::before, .pg-skel *::after { box-sizing: border-box; }
+
+.pg-skel-bar {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e9ecf1;
+}
+.pg-skel-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  animation: pg-shimmer 1.4s infinite;
+}
+@keyframes pg-shimmer { to { transform: translateX(100%); } }
+
+/* breadcrumb bar */
+.pg-skel-crumbbar { display: flex; align-items: center; justify-content: space-between; height: 39px; padding: 0 14px 0 18px; border-bottom: 1px solid #eef0f5; box-shadow: 0 1px 4px rgba(17, 24, 39, 0.05); }
+.pg-skel-crumbs { display: flex; align-items: center; gap: 10px; }
+.pg-skel-actions { display: flex; align-items: center; gap: 8px; }
+.pg-skel-bar--crumb { width: 70px; }
+.pg-skel-bar--crumb-long { width: 130px; }
+.pg-skel-bar--sep { width: 10px; height: 10px; }
+.pg-skel-bar--btn { width: 49px; height: 23px; border-radius: 2px; }
+
+.pg-skel-body { flex: 1; min-height: 0; padding: 18px 18px 0; overflow: hidden; }
+.pg-skel-body--wizard { padding-top: 32px; padding-left: 34px; }
+
+/* shared pieces */
+.pg-skel-card { margin-bottom: 16px; padding: 16px 18px; border: 1px solid #eef0f5; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06); }
+.pg-skel-bar--title { width: 180px; height: 16px; margin-bottom: 18px; }
+.pg-skel-bar--label { width: 110px; height: 12px; }
+.pg-skel-bar--value { width: 70%; max-width: 260px; height: 14px; }
+.pg-skel-tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+.pg-skel-bar--tab { width: 96px; height: 26px; border-radius: 4px; }
+.pg-skel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 24px; }
+.pg-skel-field { display: flex; flex-direction: column; gap: 8px; }
+.pg-skel-field--inline { flex-direction: row; align-items: center; gap: 16px; margin-bottom: 14px; }
+.pg-skel-field--inline .pg-skel-bar--label { width: 80px; }
+.pg-skel-row { display: flex; align-items: center; gap: 4%; padding: 10px 0; border-top: 1px solid #f1f3f8; }
+.pg-skel-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.pg-skel-col .pg-skel-bar--title { width: 140px; margin-bottom: 14px; }
+
+/* wizard */
+.pg-skel-progress { height: 3px; margin-top: 1px; background: transparent; }
+.pg-skel-progress span { display: block; width: 33%; height: 100%; background: #e9ecf1; }
+.pg-skel-form { display: grid; grid-template-columns: 189px 397px 189px 397px; gap: 17px 23px; align-items: start; }
+.pg-skel-form .pg-skel-bar--label { margin-top: 8px; width: 120px; }
+.pg-skel-bar--input { width: 100%; height: 31px; border-radius: 4px; }
+.pg-skel-bar--textarea { height: 80px; }
+.pg-skel-rules { margin-top: 28px; }
+.pg-skel-bar--repeat { width: 110px; height: 14px; margin: 0 0 12px auto; margin-right: 80px; }
+.pg-skel-rulecard { display: grid; grid-template-columns: repeat(3, 1fr) 150px; gap: 16px; align-items: center; padding: 8px; border-radius: 5px; background: #fff; box-shadow: rgba(2, 8, 3, 0.2) 0 1px 2px; }
+.pg-skel-bar--switch { width: 46px; height: 19px; margin: 0 auto; border-radius: 12px; }
+.pg-skel-bar--addbtn { width: 101px; height: 27px; margin-top: 16px; border-radius: 2px; }
+.pg-skel-subfooter { display: flex; align-items: center; justify-content: flex-end; gap: 7px; height: 36px; padding-right: 32px; border-top: 1px solid #e2e8f0; box-shadow: 0 -2px 6px rgba(17, 24, 39, 0.06); }
+.pg-skel-bar--navbtn { width: 62px; height: 25px; border-radius: 2px; }
