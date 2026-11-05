@@ -3,9 +3,9 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22.18.0"
 
-# Single-page app: every route must fall back to index.html so React Router
+# Single-page app: every route must fall back to index.html so Vue Router
 # (not Netlify) resolves client-side paths like /sales/leads/lead-3 — without
 # this, a hard refresh or direct link on any non-root route 404s.
 [[redirects]]
