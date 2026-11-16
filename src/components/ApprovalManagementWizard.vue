@@ -17,6 +17,7 @@ import {
   getApprovalFormData,
 } from '../data/approvalManagements'
 import { OPERATORS_BY_KIND, EMPTY_OPERATORS, MULTI_OPERATORS, BETWEEN_OPERATORS, getFieldKind } from '../data/approvalRuleKinds'
+import { operatorOption } from '../utils/operators'
 import { RELATE_MODULES } from '../data/relateModules'
 import { APPROVAL_ALERT_TEMPLATES } from '../data/approvalTemplates'
 import { UPDATE_FIELDS, UPDATE_DATE_OPTIONS, getUpdateField } from '../data/approvalUpdateFields'
@@ -52,8 +53,6 @@ const moduleOptions = computed(() => {
   return opts
 })
 const moduleLabel = computed(() => moduleOptions.value.find((o) => o.value === form.module)?.label || '')
-form.name = '' // Name is never pre-filled
-form.module = '' // Module is never pre-selected
 
 // data-normalize-text-case="sentence" (text-normalization.js): on input strip everything but letters, digits,
 // whitespace and ' - . , ; collapse spaces, drop leading space, capitalise the first letter; trim on blur.
@@ -93,7 +92,7 @@ const kindOf = (rule) => getFieldKind(rule.field)
 const operatorOptionsFor = (rule) => {
   const ops = OPERATORS_BY_KIND[kindOf(rule).kind]
   const list = rule.operator && !ops.includes(rule.operator) ? [rule.operator, ...ops] : ops
-  return list.map((o) => ({ value: o, label: o }))
+  return list.map(operatorOption) // math operators show as a symbol only, the rest as text (utils/operators.js)
 }
 // live: the operator <select> has no blank option, so picking a field selects its first operator (Is) and loads the value cell
 const onFieldChange = (rule) => {

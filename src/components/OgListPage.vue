@@ -29,6 +29,8 @@ const props = defineProps({
   siblings: { type: Array, default: () => [] },
 })
 const router = useRouter()
+// Only Quotations has a Create page so far (Step 1 of the form); the other modules' Create buttons stay inert.
+const onCreate = () => { if (props.moduleName === 'Quotations') router.push(`${props.modulePath}/create`) }
 
 const def = computed(() => OG_MODULES[`${props.groupLabel}/${props.moduleName}`])
 const rows = computed(() => buildOgRows(def.value, props.groupLabel, props.moduleName))
@@ -298,7 +300,7 @@ const badgeStyle = (t) =>
                   </button>
                   <a
                     v-else-if="b.create"
-                    class="p-button p-component p-button-primary p-button-sm create-btn" data-p="small" aria-label="Create" data-p-severity="primary" href="#" @click.prevent
+                    class="p-button p-component p-button-primary p-button-sm create-btn" data-p="small" aria-label="Create" data-p-severity="primary" href="#" @click.prevent="onCreate"
                   >
                     <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 1.429em">add</span>
                     <span class="p-button-label" data-p="small">Create</span>

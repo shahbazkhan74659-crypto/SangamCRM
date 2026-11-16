@@ -14,6 +14,7 @@ import DetailPage from '../components/DetailPage.vue'
 import ApprovalManagementList from '../components/ApprovalManagementList.vue'
 import ApprovalManagementDetail from '../components/ApprovalManagementDetail.vue'
 import ApprovalManagementWizard from '../components/ApprovalManagementWizard.vue'
+import QuotationCreate from '../components/QuotationCreate.vue'
 import LiveCallDashboard from '../components/LiveCallDashboard.vue'
 import { SIDEBAR_MODULES } from '../data/sidebarModules'
 import { getModulePath } from '../data/moduleListConfigs'
@@ -50,6 +51,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/admin/scorecard/:id/edit', component: ScorecardForm },
   { path: '/dashboard/settings', component: DashboardSettings },
   { path: '/calls/reports/live-dashboard', component: LiveCallDashboard },
+  { path: '/sales/quotations/create', component: QuotationCreate },
 ]
 
 // One list route and one detail route per sidebar module.

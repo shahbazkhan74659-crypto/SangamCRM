@@ -1,0 +1,77 @@
+/* Quotations > Create, Step 3 (Terms & Conditions): styled from the Stitch design; frame/tokens come from QuotationCreate.css (.og-qc). */
+.og-qc .qt { gap: 24px; max-width: 1152px; }
+.qt-side { font-size: 12px; color: #94a3b8; }
+.og-qc .qt .qc-card { padding: 24px; border: 1px solid #e2e8f0; }
+.og-qc .qt .qc-card-h { border-bottom-color: #f1f5f9; margin-bottom: 20px; }
+.qt-rows { display: flex; flex-direction: column; gap: 20px; }
+.qt-rows--loose { gap: 24px; }
+.qt-row { display: grid; grid-template-columns: 25% 1fr; gap: 16px; align-items: start; }
+.qt-row--center { align-items: center; }
+.qt-lbl { display: block; margin: 0; font-size: 12px; font-weight: 600; color: #334155; }
+.qt-lbl--top { padding-top: 8px; }
+.qt-lblbox { padding-top: 4px; }
+.qt-sub { margin: 2px 0 0; font-size: 11px; color: #94a3b8; }
+.qt-fld { min-width: 0; }
+.qt-help { margin: 4px 0 0; font-size: 11px; color: #94a3b8; }
+.og-qc .qt select { height: 36px; font-size: 12px; border-color: #cbd5e1; }
+.qt-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+/* Payment Terms dropdown is full width like the others; Default tag and Clear sit inside it, left of the arrow */
+.qt-payfld { position: relative; }
+.qt-paytools { position: absolute; right: 36px; top: 0; bottom: 0; display: flex; align-items: center; gap: 8px; }
+.og-qc .qt .qt-payfld select { width: 100%; }
+
+/* tags / links beside Payment Term */
+.qt-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 11px; font-weight: 500; border: 1px solid; border-radius: 4px; }
+.qt-tag .material-symbols-outlined { font-size: 13px; }
+.qt-tag--blue { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+.qt-tag--grey { color: #64748b; background: #f1f5f9; border-color: #e2e8f0; }
+.qt-clear, .qt-setdef { background: none; border: 0; padding: 2px 6px; font: 500 12px inherit; font-family: inherit; text-decoration: underline; cursor: pointer; }
+.qt-clear { color: #e11d48; }
+.qt-clear:hover { color: #be123c; }
+.qt-setdef { color: #2563eb; }
+.qt-setdef:hover { color: #1d4ed8; }
+
+/* rich-text box */
+.qt-rte { border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; overflow: hidden; }
+.qt-rte:focus-within { border-color: #2563eb; box-shadow: 0 0 0 1px #2563eb; }
+.qt-tb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 8px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #475569; user-select: none; }
+.qt-tb--mini { padding: 4px 8px; }
+.qt-tb button { min-width: 24px; height: 24px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; font: 600 12px inherit; font-family: inherit; color: inherit; background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.qt-tb--mini button { min-width: 20px; height: 20px; font-size: 11px; }
+.qt-tb button:hover { background: #e2e8f0; }
+.qt-tb .material-symbols-outlined { font-size: 16px; }
+.qt-tb .qt-i { font-style: italic; font-family: Georgia, serif; font-weight: 400; }
+.qt-tb .qt-u { text-decoration: underline; font-weight: 400; }
+.qt-tb .qt-serif { font-family: Georgia, serif; font-weight: 400; }
+.qt-tb .qt-mono { font: 400 10px ui-monospace, Menlo, Consolas, monospace; }
+.qt-caret { margin-left: 2px; font-size: 8px; }
+.qt-sep { width: 1px; height: 16px; margin: 0 4px; background: #cbd5e1; }
+.qt-flex { flex: 1; }
+.qt-mode { font: 10px ui-monospace, Menlo, Consolas, monospace; color: #94a3b8; }
+.qt-area { padding: 14px 16px; overflow-y: auto; font-size: 12px; line-height: 1.7; color: #334155; outline: none; text-align: left; }
+.qt-area:empty::before { content: attr(data-ph); color: #94a3b8; font-style: italic; pointer-events: none; }
+.qt-area p { margin: 0 0 8px; }
+.qt-area ul, .qt-area ol { margin: 0 0 8px; padding-left: 22px; }
+.qt-foot { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; font-size: 11px; color: #64748b; background: rgba(248, 250, 252, .7); border-top: 1px solid #f1f5f9; }
+.qt-hint { display: inline-flex; align-items: center; gap: 6px; color: #94a3b8; }
+.qt-hint--ok { color: #059669; }
+.qt-hint .material-symbols-outlined { font-size: 13px; }
+.qt-counts { display: inline-flex; gap: 16px; margin-left: auto; }
+.qt-counts b { font-weight: 700; color: #334155; }
+
+@media (max-width: 800px) { .qt-row { grid-template-columns: 1fr; gap: 6px; } .qt-lbl--top { padding-top: 0; } }
+
+/* editor toolbar: clearer, bolder icons */
+.qt-tb { color: #1e293b; }
+.qt-tb button { min-width: 28px; height: 28px; font-size: 14px; font-weight: 800; color: #0f172a; }
+.qt-tb--mini button { min-width: 24px; height: 24px; font-size: 13px; }
+.qt-tb .material-symbols-outlined { font-size: 20px; font-weight: 700; font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 24; }
+.qt-tb .qt-b { font-weight: 900; }
+.qt-tb .qt-i { font-weight: 700; font-size: 15px; }
+.qt-tb .qt-u { font-weight: 800; }
+.qt-tb .qt-serif { font-weight: 800; font-size: 15px; }
+.qt-tb .qt-mono { font-weight: 800; font-size: 12px; }
+.qt-caret { font-size: 9px; }
+.qt-tb button:hover { background: #cbd5e1; }
+.qt-sep { background: #94a3b8; height: 18px; }
+.qt-mode { font-weight: 600; color: #64748b; }

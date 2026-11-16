@@ -9,9 +9,8 @@ export const OPERATORS_BY_KIND = {
   relate: [...IS, 'Is One Of', 'Is Not One Of', 'Contains'],
   text: [...IS, 'Contains', 'Begins With', 'Ends With'], // assumed
 }
-export const EMPTY_OPERATORS = ['Is Empty', 'Is Not Empty']
-export const MULTI_OPERATORS = ['Is One Of', 'Is Not One Of']
-export const BETWEEN_OPERATORS = ['Between', 'Not Between']
+// The behaviour groups are defined once in utils/operators.js (which also owns how each operator is displayed).
+export { EMPTY_OPERATORS, MULTI_OPERATORS, BETWEEN_OPERATORS } from '../utils/operators'
 
 // Enquiry relate fields (label -> related module shown in the "Select <Module>" popup).
 export const RELATE_FIELDS = {

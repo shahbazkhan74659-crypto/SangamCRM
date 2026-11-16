@@ -6,9 +6,13 @@ import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 // that is moved to <body> while open, positioned fixed under (or above) the display, max 7 rows / 320px.
 const props = defineProps({
   modelValue: { type: [String, Number], default: '' },
-  options: { type: Array, required: true }, // [{ value, label, disabled? }]
+  // [{ value, label, disabled?, title?, search? }]; `title` = full name shown on hover (e.g. for a symbol-only label),
+  // `search` = extra text the search box also matches (e.g. "Greater Than >").
+  options: { type: Array, required: true },
   disabled: Boolean,
   required: Boolean, // live: `nj-required` -> custom-valid / custom-invalid left border
+  // optional fixed list height in px (otherwise the live auto-size: up to 7 rows / 320px)
+  listHeight: { type: Number, default: 0 },
   id: { type: String, default: '' },
   name: { type: String, default: '' },
 })
@@ -31,7 +35,7 @@ const validity = computed(() => {
 })
 const filtered = computed(() => {
   const q = search.value.toLowerCase()
-  return props.options.filter((o) => !q || o.label.trim().toLowerCase().includes(q))
+  return props.options.filter((o) => !q || [o.label, o.title, o.search].some((t) => t && String(t).trim().toLowerCase().includes(q)))
 })
 const enabledIdx = () => filtered.value.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0)
 
@@ -42,7 +46,7 @@ const place = () => {
   const r = d.getBoundingClientRect()
   const first = l.querySelector('.custom-search-item')
   const rowH = first ? first.offsetHeight : 29
-  const want = Math.min(l.scrollHeight + 2, Math.min(Math.ceil((first ? first.offsetTop : 0) + 7 * rowH) + 2, MAX_HEIGHT))
+  const want = props.listHeight ? Math.min(props.listHeight, l.scrollHeight + 2) : Math.min(l.scrollHeight + 2, Math.min(Math.ceil((first ? first.offsetTop : 0) + 7 * rowH) + 2, MAX_HEIGHT))
   const below = Math.max(80, window.innerHeight - r.bottom - 8)
   const above = Math.max(80, r.top - 8)
   const up = above > below && above >= 120
@@ -62,7 +66,8 @@ const onDocMouseDown = (e) => {
   if (listRef.value?.contains(e.target) || displayRef.value?.contains(e.target)) return
   close()
 }
-const onReflow = () => open.value && place()
+// scrolling the list itself must not re-measure it (that made it jump to a different height)
+const onReflow = (e) => open.value && !(e && e.target instanceof Element && e.target.closest('.custom-search-list')) && place()
 const removeListeners = () => {
   document.removeEventListener('mousedown', onDocMouseDown, true)
   window.removeEventListener('scroll', onReflow, true)
@@ -135,7 +140,8 @@ onBeforeUnmount(removeListeners)
       ref="displayRef"
       :class="['custom-search-display', 'form-control', 'form-control-sm', validity, { 'hover-none': disabled }]"
       tabindex="0"
-      :title="displayText === 'Select' ? '' : displayText"
+      :title="selected && selected.title ? selected.title : displayText === 'Select' ? '' : displayText"
+      :aria-label="selected && selected.title ? selected.title : undefined"
       @mousedown.prevent
       @click.stop="toggle"
       @keydown="onDisplayKey"
@@ -156,7 +162,7 @@ onBeforeUnmount(removeListeners)
           :key="o.value"
           :class="['custom-search-item', 'px-2', 'py-1', { active: String(o.value) === String(modelValue), 'keyboard-active': i === activeIdx, 'disabled-option text-muted': o.disabled, 'blank-option': !o.label.trim() }]"
           :data-value="o.value"
-          :title="o.label.trim() || '— Select —'"
+          :title="o.title || o.label.trim() || '— Select —'"
           @mouseenter="!o.disabled && (activeIdx = i)"
           @click.stop="pick(o)"
         >

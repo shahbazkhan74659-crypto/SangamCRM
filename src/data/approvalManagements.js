@@ -1,3 +1,5 @@
+import { OPERATOR_NAMES, EMPTY_OPERATORS, BETWEEN_OPERATORS } from '../utils/operators'
+
 // Mock rows for Admin > Approval Managements, matching the live CRM list (17 records).
 const d = (day, month, year, h, min) => new Date(year, month - 1, day, h, min)
 
@@ -32,7 +34,26 @@ export const APPROVAL_ROWS = [
 // (/admin/approval-managements/b8fc9fc8-691f-4033-99e2-bf506065f6b3); other records reuse the same layout.
 const MODULE_LABELS = { Enquiry: 'Enquiries', Company: 'Companies', Opportunity: 'Opportunities', Quotation: 'Quotations', Activity: 'Activities', Ticket: 'Tickets', Message: 'Messages', Contract: 'Contracts', Bug: 'Bugs', Call: 'Calls', Contact: 'Contacts' }
 
+// `updateField` is either '-' (nothing set) or { field, value }. `reportsTo`, `rules` (several rule rows, each with its own
+// `repeat`), `repeatApproval` (for the single default rule), `lineItemApproval` and `pendingRequests` are optional
+// (default: not set / one rule / off / 0).
 export const APPROVAL_DETAILS = {
+  // "Opportunity amount greater than 10lakh": values captured from the UAT CRM (Approval Management > Details).
+  'ap-1': {
+    description: 'Routes every high-value opportunity (expected amount above 10 lakh) for managerial sign-off before it can move to the Negotiation/Review stage. The approver is notified by email, requests are handled sequentially up to level 2 in the reporting chain, and an alternate approver steps in when the primary approver is unavailable. Rejected or cancelled requests return the opportunity to the Quotation Given stage.',
+    // Repeat Approval is per rule row: rule 1 repeats, rule 2 (added for the design) does not.
+    rules: [
+      { field: 'Expected Amount', operator: 'Greater Than', value: '1000000.00', repeat: true },
+      { field: 'Probability', operator: 'Greater Or Equal', value: '50', repeat: false },
+    ],
+    pendingRequests: 3,
+    approver: { alertOn: 'Email', template: 'Test', method: 'Everyone', order: 'Sequential', reportsTo: 'Up to level 2', user: 'Shahbaz Khan', alternateUser: 'Sayli Kawathankar' },
+    actions: {
+      approve: { alertOn: 'Email', template: 'Test', updateField: { field: 'Sales Stage', value: 'Negotiation/Review' } },
+      reject: { alertOn: 'Email', template: 'Test', updateField: { field: 'Sales Stage', value: 'Quotation Given' } },
+      cancel: { alertOn: 'Email', template: 'Test', updateField: { field: 'Sales Stage', value: 'Quotation Given' } },
+    },
+  },
   'b8fc9fc8-691f-4033-99e2-bf506065f6b3': {
     description: '',
     approver: { alertOn: '-', template: '-', method: '-', order: '-', user: 'Hardik Patel', alternateUser: 'Ashwini Damre' },
@@ -82,15 +103,28 @@ export function getApprovalDetail(id) {
   const row = APPROVAL_ROWS.find((r) => r.id === id)
   if (!row) return null
   const [field, operator, value] = RULES[id] || ['Status', 'Is', 'Assigned']
-  return { id, name: row.name, module: MODULE_LABELS[row.module] || row.module, status: row.status, rule: { field, operator, value }, ...(APPROVAL_DETAILS[id] || EMPTY_DETAIL) }
+  return {
+    id,
+    name: row.name,
+    module: MODULE_LABELS[row.module] || row.module,
+    moduleKey: row.module,
+    status: row.status,
+    rule: { field, operator, value },
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+    createdBy: row.createdBy,
+    updatedBy: row.updatedBy,
+    repeatApproval: false,
+    lineItemApproval: false,
+    pendingRequests: 0,
+    ...(APPROVAL_DETAILS[id] || EMPTY_DETAIL),
+  }
 }
 
 // ---- Create / Edit wizard (/admin/approval-managements/create, /:id/edit) ----
-export const APPROVAL_OPERATORS = [
-  'Is', 'Is Not', 'Is Empty', 'Is Not Empty', 'Is One Of', 'Is Not One Of', 'Contains', 'Less Than', 'Less Or Equal',
-  'Greater Than', 'Greater Or Equal', 'Between', 'Not Between', 'Begins With', 'Not Begins With', 'Ends With', 'Not Ends With',
-]
-export const APPROVAL_NO_VALUE_OPERATORS = ['Is Empty', 'Is Not Empty']
+// Defined once in utils/operators.js (names + how each is displayed: math = symbol only, others = text).
+export const APPROVAL_OPERATORS = OPERATOR_NAMES
+export const APPROVAL_NO_VALUE_OPERATORS = EMPTY_OPERATORS
 export const APPROVAL_DEFAULT_FIELDS = ['Status', 'Name', 'Assigned To', 'Created By', 'Created Date', 'Priority', 'Description']
 export const APPROVAL_MODULE_FIELDS = {
   Opportunity: ['Expected Amount', 'Stage', 'Probability', 'Close Date', 'Status', 'Assigned To'],
@@ -120,23 +154,38 @@ export function getApprovalFormData(id) {
   if (!row) return null
   const detail = APPROVAL_DETAILS[id] || EMPTY_DETAIL
   const [field, operator, value] = RULES[id] || ['Status', 'Is', 'Assigned']
-  const between = operator === 'Between' || operator === 'Not Between'
+  const between = BETWEEN_OPERATORS.includes(operator)
   const [v1, v2] = between ? value.split(' - ') : [value, '']
-  const act = (a) => ({ alertOn: dash(a.alertOn).toLowerCase() === 'email' ? 'email' : '', template: dash(a.template), updates: [{ field: '', value: '', valueId: '' }] })
+  const alertValue = (v) => (dash(v).toLowerCase() === 'email' ? 'email' : '') // the wizard's select stores 'email'
+  const act = (a) => ({
+    alertOn: alertValue(a.alertOn),
+    template: dash(a.template),
+    // an update field is stored as { field, value } on the detail record; the wizard wants one row per field
+    updates: a.updateField && typeof a.updateField === 'object' ? [{ field: a.updateField.field, value: a.updateField.value, valueId: '' }] : [{ field: '', value: '', valueId: '' }],
+  })
+  // approver rows: "Up to level N" becomes a Reports To row (level = N), the named user becomes a User row
+  const approvers = []
+  const level = /(\d+)/.exec(dash(detail.approver.reportsTo || ''))?.[1]
+  if (level) approvers.push({ type: 'reports-to', user: '', userId: '', level })
+  if (dash(detail.approver.user)) approvers.push({ type: 'user', user: dash(detail.approver.user), userId: 'us-approver', level: '' })
+  if (!approvers.length) approvers.push({ type: 'user', user: '', userId: '', level: '' })
+  const wizardModule = APPROVAL_WIZARD_MODULES.find((m) => m.label === row.module)
   return {
     name: row.name,
-    module: row.module,
+    module: wizardModule ? wizardModule.value : row.module, // the wizard's select stores the option value (Enquiry -> 'Lead')
     description: detail.description,
     status: row.status,
-    rules: [{ field, operator, value: v1, value2: v2 || '', repeat: false }],
+    rules: detail.rules
+      ? detail.rules.map((r) => ({ field: r.field, operator: r.operator, value: r.value, value2: '', valueId: '', values: [], repeat: !!r.repeat }))
+      : [{ field, operator, value: v1, value2: v2 || '', valueId: '', values: [], repeat: !!detail.repeatApproval }],
     approver: {
-      alertOn: dash(detail.approver.alertOn),
+      alertOn: alertValue(detail.approver.alertOn),
       template: dash(detail.approver.template),
       method: dash(detail.approver.method),
       order: dash(detail.approver.order),
-      approvers: [{ type: 'user', user: dash(detail.approver.user), userId: dash(detail.approver.user) ? 'us-x' : '', level: '' }],
+      approvers,
       alternateUser: dash(detail.approver.alternateUser),
-      alternateUserId: dash(detail.approver.alternateUser) ? 'us-y' : '',
+      alternateUserId: dash(detail.approver.alternateUser) ? 'us-alternate' : '',
     },
     actions: { approve: act(detail.actions.approve), reject: act(detail.actions.reject), cancel: act(detail.actions.cancel) },
   }

@@ -1,24 +1,22 @@
-/* Approval Management detail view, measured against the live CRM at 1366x633 (content width 1356).
-   Everything is scoped to .og-apd; the minimal Bootstrap 4 pieces the markup relies on are re-declared. */
+/* Approval Management detail view: content body from the Stitch redesign (Stitch/code.html), written as plain CSS.
+   Everything is scoped to .og-apd. The CRM header, sidebar and footer are not part of this file. */
 .og-apd {
-  --crm-theme-color: #3a5199;
-  --bg-smokewhite: #f5f5f5;
-  --header-text-color: #5f5f5f;
   position: fixed;
-  top: 49px; /* crumbs bar starts 1px under the 50px top bar */
+  top: 49px; /* 1px under the 50px top bar */
   left: 0;
   right: 0;
   bottom: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 0 4px 20px 58px; /* #content-wrapper: 0 4px 0 58px, 20px bottom margin */
+  padding: 0 4px 20px 58px; /* leaves room for the sidebar rail */
   background: #fff;
   box-sizing: border-box;
   font-family: Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 14px;
-  line-height: 20.3px;
-  color: #111827;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1e293b;
   text-align: left;
+  -webkit-font-smoothing: antialiased;
 }
 .og-apd *,
 .og-apd *::before,
@@ -26,216 +24,410 @@
 .og-apd a { text-decoration: none; }
 .og-apd .apd-missing { padding: 40px 0 0 20px; color: #5a5c69; }
 
-/* ---- Bootstrap grid (12 col; the CRM uses 12px row gutters, columns carry no padding) ---- */
-.og-apd .row { display: flex; flex-wrap: wrap; margin-left: -12px; margin-right: -12px; }
-.og-apd .row.mx-0,
-.og-apd [class*='col-md-']:not(.col-md-12) > .row { margin-left: 0; margin-right: 0; }
-.og-apd .col,
-.og-apd [class*='col-md-'] { position: relative; width: 100%; min-width: 0; }
-.og-apd .col { flex: 1 0 0; }
-.og-apd .col-md-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
-.og-apd .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
-.og-apd .col-md-6 { flex: 0 0 50%; max-width: 50%; }
-.og-apd .col-md-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
-.og-apd .col-md-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
-.og-apd .col-md-12 { flex: 0 0 100%; max-width: 100%; }
-.og-apd .mt-0 { margin-top: 0 !important; }
-.og-apd .mt-1 { margin-top: 4px !important; }
-.og-apd .my-1 { margin-top: 4px !important; margin-bottom: 4px !important; }
-.og-apd .ml-3 { margin-left: 16px !important; }
-.og-apd .pt-0 { padding-top: 0 !important; }
-.og-apd .pb-2 { padding-bottom: 8px !important; }
-.og-apd .pl-4 { padding-left: 24px !important; }
-.og-apd .pr-5 { padding-right: 48px !important; }
-
-/* ---- crumbs bar: fixed in the live page, sticky here (x=50, 1310 wide, 39.3 tall) ---- */
-.og-apd .sticky {
+/* ---------- top action bar ---------- */
+.og-apd .apm-bar {
   position: sticky;
   top: 0;
-  z-index: 1001;
-  height: 39.2969px;
-  margin: 0 -8px 0.7px -8px; /* 50px from the left edge, 1310 wide at 1356 */
-  box-shadow: rgb(17, 24, 39) 0 -4px 8px 0;
-  background: #fff;
-}
-.og-apd .crumbs-btn-header {
-  height: 39.2969px;
-  margin: 0;
-  padding: 0 5px 0 10px;
-  flex-wrap: nowrap;
-  background: #fff;
-}
-.og-apd .crumbs-col-1st { flex: 0 0 auto; width: auto; padding: 0; white-space: nowrap; }
-.og-apd .breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  height: 38.2969px;
-  margin: 0;
-  padding: 9px;
-  list-style: none;
-  background: #fff;
-  border-radius: 5.6px;
-}
-.og-apd .breadcrumb-item { display: list-item; font-size: 14px; }
-.og-apd .breadcrumb-item a { color: #4e73df; font-weight: 700; letter-spacing: 0.37px; }
-.og-apd .breadcrumb-item + .breadcrumb-item { padding-left: 8px; }
-.og-apd .breadcrumb-item + .breadcrumb-item::before {
-  display: inline-block;
-  padding-right: 12px;
-  color: #858796;
-  content: ' ➤';
-}
-.og-apd .breadcrumb-item.active { color: #5a5c69; cursor: default; }
-.og-apd .breadcrumb-item.active span { font-weight: 700; letter-spacing: 0.27px; }
-.og-apd .crumbs-btn-col-2nd {
-  flex: 1 1 auto;
-  display: flex;
-  justify-content: flex-end;
-  padding: 8px 6px 0 0;
-}
-.og-apd .btn-group { position: relative; display: inline-flex; vertical-align: middle; }
-.og-apd .custom-btngrp { height: 23px; }
-.og-apd .btn {
+  z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: center;
-  position: relative;
-  height: 23px;
-  min-width: 0;
-  margin: 0 8px 0 0;
-  padding: 4px 8px;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  background: transparent;
-  font: 600 14px/11.2px Nunito, sans-serif;
-  text-align: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 28px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+.og-apd .apm-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.og-apd .apm-bar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.og-apd .apm-crumbs { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+.og-apd .apm-crumbs a { color: #2563eb; }
+.og-apd .apm-crumbs a:hover { text-decoration: underline; }
+.og-apd .apm-crumb-sep { color: #94a3b8; }
+.og-apd .apm-crumb-current { color: #334155; font-weight: 700; }
+.og-apd .apm-divider { color: #cbd5e1; }
+
+/* pending approval requests chip */
+.og-apd .apm-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid #fcd34d;
+  border-radius: 999px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.og-apd .apm-pending:hover { background: #fef3c7; }
+.og-apd .apm-pending > i { font-size: 10px; color: #d97706; }
+.og-apd .apm-pending .apm-pending-ext { font-size: 9px; margin-left: 2px; }
+.og-apd .apm-pending--none { border-color: #cbd5e1; background: #f8fafc; color: #475569; }
+.og-apd .apm-pending--none:hover { background: #f1f5f9; }
+.og-apd .apm-pending--none > i { color: #64748b; }
+
+/* metadata + change log */
+.og-apd .apm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; color: #64748b; }
+.og-apd .apm-meta b { font-weight: 700; color: #334155; }
+.og-apd .apm-meta-dot { color: #cbd5e1; }
+
+/* buttons */
+.og-apd .apm-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #2563eb;
+  color: #fff;
+  font: 700 12px/1.4 Nunito, sans-serif;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: background 0.15s, transform 0.1s;
 }
-.og-apd .btn-outline-primary { color: #4e73df; border-color: #4e73df; }
-.og-apd .btn-outline-primary:hover { color: #fff; background: #4e73df; }
-.og-apd .btn-outline-secondary { color: #858796; border-color: #858796; margin-left: -1px; }
-.og-apd .btn-outline-secondary:hover { color: #fff; background: #858796; }
-.og-apd .btn-outline-danger { color: #e74a3b; border-color: #e74a3b; }
-.og-apd .btn-outline-danger:hover { color: #fff; background: #e74a3b; }
-.og-apd .btn i { font-size: 13px; line-height: 1; }
-.og-apd .dropdown { position: relative; }
-.og-apd .dropdown-menu {
+.og-apd .apm-btn-primary:hover { background: #1d4ed8; }
+.og-apd .apm-btn-primary:active { transform: scale(0.95); }
+.og-apd .apm-btn-primary i { font-size: 11px; }
+.og-apd .apm-btn-more {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.og-apd .apm-btn-more:hover { background: #f8fafc; }
+.og-apd .apm-btn-ghost {
+  padding: 4px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+  color: #475569;
+  font: 700 12px/1.4 Nunito, sans-serif;
+  cursor: pointer;
+}
+.og-apd .apm-btn-ghost:hover { color: #1e293b; background: #f8fafc; }
+.og-apd .apm-btn-danger {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #dc2626;
+  color: #fff;
+  font: 700 12px/1.4 Nunito, sans-serif;
+  cursor: pointer;
+}
+.og-apd .apm-btn-danger:hover { background: #b91c1c; }
+
+/* "..." menu */
+.og-apd .apm-menu-wrap { position: relative; }
+.og-apd .apm-menu {
   position: absolute;
   top: 100%;
   right: 0;
-  z-index: 1000;
-  min-width: 160px;
-  margin: 2px 0 0;
-  padding: 8px 0;
-  color: #3a3b45;
+  z-index: 50;
+  width: 208px;
+  margin-top: 6px;
+  padding: 6px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
   background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 5.6px;
-  font-size: 13.6px;
-  text-align: left;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  font-size: 12px;
 }
-.og-apd .shadow-sm { box-shadow: 0 2px 4px rgba(58, 59, 69, 0.075); }
-.og-apd .dropdown-item {
-  display: block;
+.og-apd .apm-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  padding: 4px 24px;
+  padding: 8px 14px;
   border: 0;
   background: transparent;
-  color: #3a3b45;
-  font: 400 13.6px/19.72px Nunito, sans-serif;
-  text-align: inherit;
-  white-space: nowrap;
+  color: #334155;
+  font: 400 12px/1.4 Nunito, sans-serif;
+  text-align: left;
   cursor: pointer;
 }
-.og-apd .dropdown-item:hover { color: #2e2f37; background: #eaecf4; }
+.og-apd .apm-menu-item:hover { background: #f1f5f9; }
+.og-apd .apm-menu-item i { width: 16px; color: #64748b; text-align: center; }
+.og-apd .apm-menu-sep { margin: 4px 0; border-top: 1px solid #f1f5f9; }
+.og-apd .apm-menu-item--danger { color: #dc2626; font-weight: 700; }
+.og-apd .apm-menu-item--danger:hover { background: #fef2f2; }
+.og-apd .apm-menu-item--danger i { color: #ef4444; }
 
-/* ---- card ---- */
-.og-apd .card.camping-card {
-  position: relative;
+/* delete confirmation */
+.og-apd .apm-delete {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
-  margin-top: 0; /* live: 40px under the fixed crumbs bar; the sticky bar already takes its 40px here */
-  background: #fff;
-  border: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 28px 0;
+  padding: 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
 }
-.og-apd .card-body { flex: 1 1 auto; display: block; padding: 0 48px 20px 20px; margin-left: 16px; }
-.og-apd .camping-card-body { display: block; }
-
-/* ---- section header + timeline ---- */
-.og-apd .form-panel { margin: 0; }
-.og-apd .form-panel-header {
-  position: relative;
-  left: 8px;
-  display: block;
-  height: 36.1875px;
-  margin: 0 0 15px;
-  padding: 8px 8px 8px 0;
-  color: var(--header-text-color);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 19.2px;
-  border-bottom: 1px solid #e3e6f0; /* thin rule under each section title */
-}
-.og-apd .first-panel .form-panel-header { margin-top: 15px; }
-.og-apd .connect-header::before {
-  content: ' ';
-  position: absolute;
-  left: -28px;
-  top: 8px;
+.og-apd .apm-delete-text { display: flex; align-items: center; gap: 12px; }
+.og-apd .apm-delete-icon {
   display: flex;
-  width: 20px;
-  height: 19px;
-  background: var(--crm-theme-color);
-  border: 1px solid #444;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 13px;
 }
-/* the connecting line between two section circles */
-.og-apd .connect-border { position: relative; display: block; padding: 0 12px 0 24px; }
-.og-apd .connect-border::before,
-.og-apd .connect-border::after {
-  content: ' ';
+.og-apd .apm-delete h4 { margin: 0; font-size: 12px; font-weight: 700; color: #7f1d1d; }
+.og-apd .apm-delete p { margin: 0; font-size: 11px; color: #b91c1c; }
+.og-apd .apm-delete-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* ---------- body + timeline ---------- */
+.og-apd .apm-body { max-width: 1152px; padding: 28px; }
+.og-apd .apm-timeline { position: relative; padding-left: 32px; }
+.og-apd .apm-sec { position: relative; margin-bottom: 40px; }
+.og-apd .apm-sec--last { margin-bottom: 0; padding-top: 4px; }
+/* vertical spine to the next section's node */
+.og-apd .apm-sec:not(.apm-sec--last)::after {
+  content: '';
   position: absolute;
-  left: 1px;
-  display: block;
+  left: -21px;
+  top: 26px;
+  bottom: -40px;
   width: 2px;
-  border: 1px solid var(--crm-theme-color);
+  background: #2563eb;
 }
-.og-apd .connect-border::before { top: -26px; height: calc(100% - 4px); }
-.og-apd .connect-border.no-tail::after { display: none; }
-.og-apd .connect-border::after { top: 5px; height: calc(100% + 5px); }
+.og-apd .apm-node {
+  position: absolute;
+  left: -32px;
+  top: 2px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #2563eb;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.og-apd .apm-node > span { width: 10px; height: 10px; border-radius: 50%; background: #2563eb; }
+.og-apd .apm-node--fork { top: 5px; font-size: 11px; color: #2563eb; }
+.og-apd .apm-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.og-apd .apm-sec-head h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: #0f172a; }
+.og-apd .apm-sec-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.og-apd .apm-sec-count { font-size: 11px; color: #94a3b8; white-space: nowrap; }
+.og-apd .apm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+}
+.og-apd .apm-chip-key { color: #94a3b8; font-weight: 400; }
+.og-apd .apm-on { color: #047857; }
+.og-apd .apm-off { color: #64748b; }
 
-/* ---- label / value cells ---- */
-.og-apd .label-col { position: relative; display: flex; padding: 0 0 0 11px; }
-.og-apd .col-form-label { display: block; margin: 0; padding: 7px 0; overflow: hidden; color: #111827; font-size: inherit; line-height: 21px; cursor: default; }
-.og-apd .col-form-label-sm { padding: 5px 0; font-size: 14px; line-height: 21px; }
-.og-apd .data-col { position: relative; display: flex; align-items: center; padding: 0 4px 0 8px; color: #000; }
-.og-apd .badge-smokewhite { background: var(--bg-smokewhite); }
+/* ---------- label / value grids ---------- */
+.og-apd .apm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 48px; padding-top: 14px; }
+.og-apd .apm-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.og-apd .apm-value { color: #0f172a; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.og-apd .apm-value--strong { font-weight: 700; }
+.og-apd .apm-icon-row { display: flex; align-items: center; gap: 6px; }
+.og-apd .apm-icon-row i { color: #94a3b8; font-size: 12px; }
+.og-apd .apm-notset { color: #94a3b8; font-size: 13px; font-style: italic; }
+.og-apd .apm-clamp { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.og-apd .apm-more { margin-top: 2px; padding: 0; border: 0; background: none; color: #2563eb; font: 700 11px/1.4 Nunito, sans-serif; cursor: pointer; }
+.og-apd .apm-more:hover { text-decoration: underline; }
 
-/* Approval Rule row: [field] is [value] in a 464px strip */
-.og-apd .approval-rule-detail-view { border: 1px solid transparent; }
-.og-apd .approval-rule-detail-view .row { margin: 0; }
-.og-apd .approval-rule-detail-view .label-col { padding-left: 11px; align-items: center; }
+/* status pill */
+.og-apd .apm-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.og-apd .apm-pill-dot { width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; }
+.og-apd .apm-pill--active { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+.og-apd .apm-pill--active .apm-pill-dot { background: #059669; }
+.og-apd .apm-pill--inactive { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.og-apd .apm-pill--inactive .apm-pill-dot { background: #94a3b8; }
 
-/* Actions on Approval / Rejection */
-.og-apd .camp-temp-panel-col { padding: 0 12px 0 24px; }
-.og-apd .camp-temp-panel-col .row.data-col.h6 {
-  margin: 0 0 8px;
-  padding: 0 4px 0 8px;
-  height: 19.1875px;
-  font-size: 16px;
+/* links with hover preview */
+.og-apd .apm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+}
+.og-apd .apm-link:hover { color: #1e40af; text-decoration: underline; }
+.og-apd .apm-link i { color: #60a5fa; font-size: 10px; }
+.og-apd .apm-link--plain { gap: 0; }
+/* user names shown as plain text (no link, no hover preview) */
+.og-apd .apm-plain { display: inline-flex; align-items: center; gap: 4px; color: #111827; font-size: 13px; font-weight: 700; }
+.og-apd .apm-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 10px;
+  font-weight: 700;
+}
+.og-apd .apm-avatar--alt { background: #f3e8ff; color: #7e22ce; }
+.og-apd .apm-tip { position: relative; display: inline-block; }
+.og-apd .apm-tip-box {
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  z-index: 50;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 11px;
   font-weight: 400;
-  line-height: 19.2px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(4px);
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
 }
-.og-apd .camp-temp-panel-col .row.data-col.h6 strong { font-weight: 700; }
-.og-apd .text-success { color: #1cc88a !important; }
-.og-apd .text-danger { color: #e74a3b !important; }
-.og-apd .text-info { color: #36b9cc !important; }
-.og-apd .camp-temp-panel-col .col-md-4 > .row:not(.data-col) { margin: 0; }
+.og-apd .apm-tip-box::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -4px;
+  border: 4px solid;
+  border-color: #0f172a transparent transparent transparent;
+}
+.og-apd .apm-tip:hover .apm-tip-box,
+.og-apd .apm-tip:focus-within .apm-tip-box { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
-/* ---- Change Log / Delete modal (Bootstrap 4 look) ---- */
+/* ---------- approval rule ---------- */
+.og-apd .apm-rules { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 14px; }
+.og-apd .apm-rule-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.og-apd .apm-rule {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+}
+.og-apd .apm-rule-field { display: flex; align-items: center; padding: 6px 12px; border-right: 1px solid #cbd5e1; background: #f8fafc; font-weight: 700; color: #1e293b; }
+.og-apd .apm-rule-op { display: flex; align-items: center; padding: 6px 12px; border-right: 1px solid #cbd5e1; background: #f1f5f9; cursor: help; }
+.og-apd .apm-rule-op:last-child { border-right: 0; }
+/* operator: math = symbol only (blue, larger), everything else = text (see utils/operators.js, OperatorLabel.vue) */
+.og-apd .op-label--symbol { padding: 0 4px; font-size: 16px; font-weight: 700; line-height: 1; color: #1d4ed8; }
+.og-apd .op-label--text { font-size: 12px; font-weight: 700; color: #475569; }
+.og-apd .apm-rule-val { display: flex; align-items: center; padding: 6px 14px; font-weight: 700; letter-spacing: -0.01em; color: #0f172a; }
+.og-apd .apm-rule-cur { margin-right: 4px; font-size: 12px; color: #64748b; }
+.og-apd .apm-and {
+  padding: 2px 8px;
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- three parallel action cards ---------- */
+.og-apd .apm-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 20px; }
+.og-apd .apm-card { display: flex; flex-direction: column; padding: 16px; border: 1px solid; border-radius: 8px; }
+.og-apd .apm-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid; }
+.og-apd .apm-card-head h3 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
+.og-apd .apm-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.og-apd .apm-card-rows { display: flex; flex-direction: column; gap: 14px; }
+.og-apd .apm-card-label { display: block; margin-bottom: 2px; color: #64748b; font-size: 11px; font-weight: 700; }
+.og-apd .apm-card-empty { display: flex; align-items: center; gap: 6px; color: #94a3b8; font-size: 12px; font-style: italic; }
+.og-apd .apm-card-empty i { font-size: 11px; font-style: normal; }
+.og-apd .apm-chips { display: inline-flex; flex-wrap: wrap; align-items: center; max-width: 100%; overflow: hidden; border: 1px solid; border-radius: 4px; background: #fff; font-size: 12px; }
+.og-apd .apm-chips-k { padding: 4px 10px; border-right: 1px solid; font-weight: 700; color: #334155; }
+.og-apd .apm-chips-is { padding: 4px 8px; border-right: 1px solid; background: #f8fafc; color: #94a3b8; font-weight: 700; }
+.og-apd .apm-chips-v { padding: 4px 10px; font-weight: 700; overflow-wrap: anywhere; }
+
+/* approve = green, reject = red, self cancellation = indigo (each also has its own icon) */
+.og-apd .apm-card--approve { background: rgba(236, 253, 245, 0.45); border-color: #a7f3d0; }
+.og-apd .apm-card--approve .apm-card-head { border-color: rgba(167, 243, 208, 0.8); }
+.og-apd .apm-card--approve .apm-card-head h3 { color: #064e3b; }
+.og-apd .apm-card--approve .apm-card-icon { background: #059669; }
+.og-apd .apm-card--approve .apm-chips { border-color: #6ee7b7; }
+.og-apd .apm-card--approve .apm-chips-k { background: rgba(236, 253, 245, 0.7); border-color: #a7f3d0; }
+.og-apd .apm-card--approve .apm-chips-is { border-color: #a7f3d0; }
+.og-apd .apm-card--approve .apm-chips-v { color: #065f46; }
+
+.og-apd .apm-card--reject { background: rgba(254, 242, 242, 0.45); border-color: #fecaca; }
+.og-apd .apm-card--reject .apm-card-head { border-color: rgba(254, 202, 202, 0.8); }
+.og-apd .apm-card--reject .apm-card-head h3 { color: #7f1d1d; }
+.og-apd .apm-card--reject .apm-card-icon { background: #dc2626; }
+.og-apd .apm-card--reject .apm-chips { border-color: #fca5a5; }
+.og-apd .apm-card--reject .apm-chips-k { background: rgba(254, 242, 242, 0.7); border-color: #fecaca; }
+.og-apd .apm-card--reject .apm-chips-is { border-color: #fecaca; }
+.og-apd .apm-card--reject .apm-chips-v { color: #991b1b; }
+
+.og-apd .apm-card--cancel { background: rgba(238, 242, 255, 0.45); border-color: #c7d2fe; }
+.og-apd .apm-card--cancel .apm-card-head { border-color: rgba(199, 210, 254, 0.8); }
+.og-apd .apm-card--cancel .apm-card-head h3 { color: #1e1b4b; }
+.og-apd .apm-card--cancel .apm-card-icon { background: #4f46e5; }
+.og-apd .apm-card--cancel .apm-chips { border-color: #a5b4fc; }
+.og-apd .apm-card--cancel .apm-chips-k { background: rgba(238, 242, 255, 0.7); border-color: #c7d2fe; }
+.og-apd .apm-card--cancel .apm-chips-is { border-color: #c7d2fe; }
+.og-apd .apm-card--cancel .apm-chips-v { color: #312e81; }
+
+/* ---------- Change Log modal ---------- */
 .og-apd .apd-backdrop { position: fixed; inset: 0; z-index: 1040; background: rgba(0, 0, 0, 0.5); }
 .og-apd .apd-modal {
   position: fixed;
@@ -247,92 +439,20 @@
   transform: translateX(-50%);
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 5.6px;
+  border-radius: 6px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
-.og-apd .apd-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #e3e6f0; }
-.og-apd .apd-modal-header h5 { margin: 0; font-size: 17.5px; font-weight: 700; color: #5f5f5f; }
-.og-apd .apd-modal-close { border: 0; background: none; font-size: 24px; line-height: 1; color: #858796; cursor: pointer; }
-.og-apd .apd-modal-body { padding: 16px; }
-.og-apd .apd-modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid #e3e6f0; }
-.og-apd .apd-modal-footer .btn { margin: 0; height: 31px; font-size: 14px; }
+.og-apd .apd-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #e2e8f0; }
+.og-apd .apd-modal-header h5 { margin: 0; font-size: 17px; font-weight: 700; color: #475569; }
+.og-apd .apd-modal-close { border: 0; background: none; font-size: 24px; line-height: 1; color: #64748b; cursor: pointer; }
+.og-apd .apd-modal-body { padding: 16px; font-size: 13px; }
+.og-apd .apd-modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid #e2e8f0; }
 
-.og-apd .edit-approval { width: 43px; }
-
-/* Actions block sits at the very top, without a section heading */
-.og-apd .actions-top { padding-top: 15px; margin-bottom: 32px; }
-
-/* ---- horizontal flow: Approval Process -> Approval Rule -> Approver, key / value rows stacked per step ---- */
-.og-apd .flow-step { position: relative; padding-top: 20px; }
-.og-apd .flow-head {
-  position: relative;
-  height: 36.1875px;
-  margin: 8px 0 15px;
-  padding: 8px 8px 8px 8px;
-  border-bottom: 1px solid #e3e6f0;
-  color: var(--header-text-color);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 19.2px;
+/* narrow screens: stack the grids */
+@media (max-width: 1100px) {
+  .og-apd .apm-bar { flex-wrap: wrap; }
+  .og-apd .apm-actions { grid-template-columns: 1fr; }
 }
-/* step marker: circle at the start of the step ... */
-.og-apd .flow-step::before {
-  content: ' ';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 20px;
-  height: 19px;
-  background: var(--crm-theme-color);
-  border: 1px solid #444;
-  border-radius: 50%;
+@media (max-width: 760px) {
+  .og-apd .apm-grid { grid-template-columns: 1fr; }
 }
-/* ... and the horizontal line joining it to the next step's circle */
-.og-apd .flow-step:not(:last-child)::after {
-  content: ' ';
-  position: absolute;
-  top: 8px;
-  left: 20px;
-  width: calc(100% - 20px);
-  height: 2px;
-  border: 1px solid var(--crm-theme-color);
-  border-width: 1px 0;
-}
-.og-apd .flow-rows .label-col { flex: 0 0 47%; max-width: 47%; padding-left: 11px; }
-.og-apd .flow-rows .data-col { flex: 0 0 53%; max-width: 53%; }
-.og-apd .flow-badge { background: var(--bg-smokewhite); max-width: max-content !important; height: 20.3px; align-self: center; }
-
-/* Three columns in both blocks: same width, equal 120px gaps, so the middle one is centred between the other two
-   and the third stays pushed to the right edge */
-.og-apd .camp-temp-panel-col > .row { column-gap: 120px; }
-.og-apd .camp-temp-panel-col > .row > .col-md-4 {
-  flex: 0 0 calc((100% - 240px) / 3);
-  max-width: calc((100% - 240px) / 3);
-}
-/* keep each line reaching the next step's circle across the gap */
-.og-apd .flow-step:not(:last-child)::after { width: calc(100% - 20px + 120px); }
-
-/* more room between each key and its value in the Actions and flow blocks */
-.og-apd .camp-temp-panel-col .col-md-4 > .row:not(.data-col) > .label-col { flex: 0 0 28%; max-width: 28%; }
-.og-apd .camp-temp-panel-col .col-md-4 > .row:not(.data-col) > .col-md-8.data-col { flex: 0 0 72%; max-width: 72%; }
-.og-apd .camp-temp-panel-col .col-md-8.data-col,
-.og-apd .camp-temp-panel-col .col-md-4.data-col:not(.h6) { padding-left: 60px; }
-.og-apd .flow-rows .data-col { padding-left: 52px; }
-/* the grey rule pill keeps its own padding and takes the gap as a margin instead */
-.og-apd .flow-rows .flow-badge { padding-left: 8px; margin-left: 52px; }
-/* flow rows keep their own column split and pill spacing (the Actions rules above must not apply to them) */
-.og-apd .camp-temp-panel-col .col-md-4 > .row.flow-rows.flow-rows > .label-col { flex: 0 0 47%; max-width: 47%; }
-.og-apd .camp-temp-panel-col .col-md-4 > .row.flow-rows.flow-rows > .data-col { flex: 0 0 53%; max-width: 53%; padding-left: 52px; }
-.og-apd .camp-temp-panel-col .col-md-4 > .row.flow-rows.flow-rows > .flow-badge { padding-left: 8px; margin-left: 52px; flex: 0 0 auto; max-width: max-content; }
-
-/* Approval Rule: key on the left, operator centred between key and value, value (pill) on the right */
-.og-apd .flow-rule { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 8px; min-height: 31px; padding-left: 11px; }
-.og-apd .flow-rule-key { color: #111827; line-height: 21px; }
-.og-apd .flow-rule-op { color: var(--crm-theme-color); font-weight: 600; text-align: center; white-space: nowrap; }
-.og-apd .flow-rule-val { color: #000; }
-.og-apd .flow-badge-pill { display: inline-block; padding: 0 8px; background: var(--bg-smokewhite); line-height: 20.3px; }
-/* operator centred in the space between the key's text and the value's text */
-.og-apd .flow-rule { display: flex; align-items: center; column-gap: 0; }
-.og-apd .flow-rule-key { flex: 0 0 auto; padding-right: 12px; }
-.og-apd .flow-rule-op { flex: 1 1 auto; text-align: center; }
-.og-apd .flow-rule-val { flex: 0 0 auto; padding-left: 12px; }
